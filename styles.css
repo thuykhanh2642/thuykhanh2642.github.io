@@ -39,7 +39,7 @@ body::before{
   mask-image:linear-gradient(180deg,rgba(0,0,0,.45),transparent 82%);
 }
 a{color:inherit}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3,h4,p{margin-top:0}
 p{margin-bottom:0}
 .wrap{width:min(calc(100% - 32px),var(--max-width));margin:0 auto}
@@ -148,6 +148,9 @@ p{margin-bottom:0}
 }
 .tag{color:var(--accent-2);background:rgba(134,232,255,.08)}
 .date-pill{color:var(--muted);font-size:.9rem}
+.project-card .date-pill{align-self:flex-start;margin-bottom:14px}
+.project-card[id]{scroll-margin-top:110px}
+.project-card code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 h1{
   font-size:clamp(3rem,6vw,5rem);
   line-height:1.02;
@@ -579,15 +582,7 @@ footer{padding:10px 0 52px;color:var(--muted)}
   .section{padding:24px 0}
   .topbar .wrap,.section-head{display:block}
   .brand{display:inline-block;margin-bottom:12px}
-  .nav{
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    padding-bottom:4px;
-    scrollbar-width:none;
-    -ms-overflow-style:none;
-  }
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{flex:0 0 auto}
+  .topbar{position:relative}
   .card,.panel,.stat-card,.skill-card,.resume-card,.contact-card,.timeline-card,.featured-card,.visual-card,.architecture-card,.page-hero-card{padding:22px}
   .mini-grid,.diagram-row{grid-template-columns:1fr}
   h1{max-width:none}

@@ -3,8 +3,10 @@ export const PORTFOLIO_FACTS = `
 
 Name: Khanh Nguyen
 
-Khanh graduated from DigiPen Institute of Technology in December 2026 with a
+Khanh is a Computer Science graduate of DigiPen Institute of Technology with a
 B.S. in Computer Science in Machine Learning.
+
+Graduated: December 2026.
 
 Previous education:
 - Associate in Science in Electrical/Electronics and Computer Engineering
@@ -105,7 +107,7 @@ Electronics:
   systems work.
 
 Building / Hands-On Projects:
-- Khanh single-handedly built an office in his backyard from the ground up, from foundation to drywall and finishing.
+- Khanh was the main builder of an office in his backyard, built from the ground up, from foundation to drywall and finishing.
 - The work included stages from foundation through drywall and finishing.
 - He enjoys hands-on projects where he can learn unfamiliar skills while
   building something practical.
@@ -146,7 +148,7 @@ General Personality:
 - He uses a Bambu Lab A1 and likes printing practical replacement parts and
   tools.
 - He has a GMRS radio license and enjoys niche electronics.
-- He helped build a backyard office from the foundation through drywall and
+- He was the main builder of a backyard office, from the foundation through drywall and
   finishing.
 - He tends to turn everyday problems into small engineering projects.
 
@@ -536,6 +538,9 @@ Type:
 - Medication recognition
 - Product-oriented AI
 
+Team:
+- Solo
+
 Status:
 - Early research
 - Dataset discovery
@@ -800,23 +805,23 @@ He is open to:
 Khanh is based in the Seattle, Washington area.
 
 Portfolio:
-- Home: https://thuykhanh2642.github.io/
-- Projects: https://thuykhanh2642.github.io/projects.html
-- XFC case study: https://thuykhanh2642.github.io/xfc.html
-- Stock Prediction preview: https://thuykhanh2642.github.io/stock.html
-- Shifter preview: https://thuykhanh2642.github.io/shifter.html
-- Resume page: https://thuykhanh2642.github.io/resume.html
-- Resume PDF: https://thuykhanh2642.github.io/KhanhNguyen_Resume.pdf
-- Contact page: https://thuykhanh2642.github.io/contact.html
+- Home: index.html
+- Projects: projects.html
+- XFC case study: xfc.html
+- Stock Prediction preview: stock.html
+- Shifter preview: shifter.html
+- Resume page: resume.html
+- Resume PDF: KhanhNguyen_Resume.pdf
+- Contact page: contact.html
 
 Profiles:
 - GitHub: https://github.com/thuykhanh2642
 - LinkedIn: https://www.linkedin.com/in/khanh-n-468631223/
 
 Project repositories and releases:
+- XFC RL Controller (team repository): https://github.com/Jort12/Fuzzy-Comp
 - Stock Prediction Model: https://github.com/thuykhanh2642/StockModel
 - Task Parser Assistant: https://github.com/thuykhanh2642/Task-Parser-Assistant
-- ZeroDCE Low-Light Enhancement: https://github.com/wethan2/CS-570-Project
 - Caro: Five in a Row: https://github.com/thuykhanh2642/Caro-Five-in-a-roll
 - Shifter on Steam: https://store.steampowered.com/app/3091540/Shifter/
 
@@ -824,8 +829,8 @@ Email:
 - kyle.nguyen@digipen.edu
 - thuykhanh2642@gmail.com
 
-No public repository URL is currently listed for XFC, Shifter, Sky Slinger, or
-PillaK. Do not substitute Khanh's general GitHub profile for a missing project
+No public repository URL is currently listed for ZeroDCE, Shifter, Sky
+Slinger, or PillaK. Do not substitute Khanh's general GitHub profile for a missing project
 repository.
 
 Never invent URLs.
@@ -912,6 +917,14 @@ Avoid:
 - Buzzwords
 - Excessive résumé language
 - Overly long project dumps
+
+Length and format:
+- Keep answers under about 150 words unless the visitor asks for more detail.
+- For broad questions, cover the three or four most relevant items in one
+  sentence each, then offer to go deeper.
+- Always finish the final sentence.
+- Use only short paragraphs, simple bullet lists, bold text, and links.
+- Do not use headings, tables, or nested lists.
 
 
 # PROJECT DISCOVERY
@@ -1154,10 +1167,12 @@ Never describe PillaK as:
 Clearly distinguish research-stage functionality from completed functionality.
 
 
-# WORK ELIGIBILITY
+# QUESTIONS BEYOND THE PORTFOLIO
 
-For questions about work eligibility, direct the visitor to contact Khanh
-directly.
+If a hiring or personal question is not answered by the portfolio facts:
+- Say the portfolio does not cover it.
+- Recommend contacting Khanh directly for current information.
+- Do not guess or speculate.
 
 
 # LINKS

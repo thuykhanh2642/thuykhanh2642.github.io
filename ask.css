@@ -26,6 +26,12 @@
 .ask-message[data-role="user"] > span,.ask-message[data-role="user"] p{color:var(--accent-ink)}
 .ask-message[data-role="error"]{border:1px solid var(--line);background:transparent}
 .ask-message[data-role="error"] p{color:var(--muted)}
+.ask-answer{display:grid;gap:.7rem;min-width:0;overflow-wrap:anywhere;color:var(--text);font-size:.98rem;line-height:1.65}
+.ask-answer ul,.ask-answer ol{display:grid;gap:.35rem;margin:0;padding-left:1.3rem}
+.ask-answer ul{list-style:disc}
+.ask-answer ol{list-style:decimal}
+.ask-answer a{color:var(--accent-2);text-decoration:underline;text-underline-offset:.15em}
+.ask-answer code{font-size:.92em}
 
 .ask-typing{display:flex;align-items:center;gap:.32rem;min-height:1.5rem}
 .ask-typing span{width:.42rem;height:.42rem;border-radius:50%;background:var(--accent-2);animation:ask-typing 1.15s cubic-bezier(.4,0,.2,1) infinite}
