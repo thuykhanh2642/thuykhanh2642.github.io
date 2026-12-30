@@ -120,12 +120,16 @@
   .quiet-hero-media{max-width:50rem}
   .quiet-project-image{max-width:52rem}
 }
-@media (max-width:720px){
-  .quiet-shell{width:min(calc(100% - 32px),1280px)}
+@media (max-width:1080px){
   .quiet-nav-inner{display:block;min-height:0;padding:1rem 0 1.05rem}
   .quiet-brand{display:block;margin-bottom:.9rem;font-size:1.2rem}
   .quiet-nav-links{gap:.7rem 1.2rem;overflow-x:auto;padding-bottom:.15rem}
   .quiet-nav-links a{font-size:.94rem;white-space:nowrap}
+  .quiet-nav-inner{position:relative}
+  .quiet-nav-inner .theme-toggle{position:absolute;top:1rem;right:0}
+}
+@media (max-width:720px){
+  .quiet-shell{width:min(calc(100% - 32px),1280px)}
   .quiet-hero{padding:4.5rem 0 5rem}
   .quiet-hero h1{font-size:clamp(3.35rem,15vw,5rem)}
   .quiet-lead{font-size:1.05rem}
@@ -137,8 +141,6 @@
   .quiet-focus,.quiet-close{padding:4.5rem 0}
   .quiet-close-inner{display:block}
   .quiet-close-links{margin-top:1.75rem}
-  .quiet-nav-inner{position:relative}
-  .quiet-nav-inner .theme-toggle{position:absolute;top:1rem;right:0}
 }
 @media (pointer:coarse),(prefers-reduced-motion:reduce){
   .quiet-home::before{background:radial-gradient(34rem circle at 78% 10%,rgba(168,217,156,.12),transparent 67%)}

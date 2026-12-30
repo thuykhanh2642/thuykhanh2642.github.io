@@ -138,6 +138,9 @@ async function submitQuestion(question) {
     const message = getErrorMessage(error);
     addMessage("error", message);
     chatStatus.textContent = message;
+    // Restore the question for retrying, and keep the failed turn out of the model context.
+    chatHistory.pop();
+    chatQuestion.value = cleanQuestion;
   } finally {
     setLoading(false);
     chatQuestion.focus();
