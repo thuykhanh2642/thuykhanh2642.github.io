@@ -1,0 +1,6 @@
+# Keep internal notes and the chat worker source off the published site.
+exclude:
+  - DESIGN.md
+  - PRODUCT.md
+  - README.md
+  - worker/
