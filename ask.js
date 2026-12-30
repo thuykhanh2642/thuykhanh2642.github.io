@@ -27,15 +27,118 @@ function scrollChat() {
   chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: "smooth" });
 }
 
+function safeLink(href) {
+  try {
+    const url = new URL(href, window.location.href);
+    return ["http:", "https:", "mailto:"].includes(url.protocol) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function appendLink(parent, label, href) {
+  const url = safeLink(href);
+  if (!url) {
+    parent.append(label);
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = url.href;
+  link.textContent = label;
+  if (url.protocol !== "mailto:" && url.origin !== window.location.origin) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  parent.append(link);
+}
+
+// Replies are untrusted, so build DOM nodes and never assign innerHTML.
+function appendInline(parent, text) {
+  const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^\s)]+)\)|`([^`]+)`|\*([^*\s][^*]*)\*|(https?:\/\/[^\s<>()*]*[^\s<>()*.,;:!?])/g;
+  let position = 0;
+
+  for (const match of text.matchAll(pattern)) {
+    const [source, bold, label, href, code, italic, bareUrl] = match;
+    parent.append(text.slice(position, match.index));
+    position = match.index + source.length;
+
+    if (label) {
+      appendLink(parent, label, href);
+    } else if (bareUrl) {
+      appendLink(parent, bareUrl, bareUrl);
+    } else {
+      const element = document.createElement(bold ? "strong" : code ? "code" : "em");
+      if (code) {
+        element.textContent = code;
+      } else {
+        appendInline(element, bold || italic);
+      }
+      parent.append(element);
+    }
+  }
+
+  parent.append(text.slice(position));
+}
+
+function renderAnswer(content) {
+  const container = document.createElement("div");
+  container.className = "ask-answer";
+  let paragraph = null;
+  let list = null;
+
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    const heading = line.match(/^#{1,6}\s+(.+)$/);
+    const item = line.match(/^(?:[-*+]|(\d+)[.)])\s+(.+)$/);
+
+    if (!line) {
+      paragraph = null;
+    } else if (heading) {
+      const element = document.createElement("p");
+      const strong = document.createElement("strong");
+      appendInline(strong, heading[1].replace(/\*\*/g, ""));
+      element.append(strong);
+      container.append(element);
+      paragraph = null;
+      list = null;
+    } else if (item) {
+      const tag = item[1] ? "ol" : "ul";
+      if (!list || list.localName !== tag) {
+        list = document.createElement(tag);
+        if (item[1]) list.start = Number(item[1]);
+        container.append(list);
+      }
+      const element = document.createElement("li");
+      appendInline(element, item[2]);
+      list.append(element);
+      paragraph = null;
+    } else {
+      if (paragraph) {
+        paragraph.append("\n");
+      } else {
+        paragraph = document.createElement("p");
+        container.append(paragraph);
+        list = null;
+      }
+      appendInline(paragraph, line);
+    }
+  }
+
+  return container;
+}
+
 function addMessage(role, content) {
   const message = document.createElement("article");
   const label = document.createElement("span");
-  const body = document.createElement("p");
+  const body = role === "assistant" ? renderAnswer(content) : document.createElement("p");
 
   message.className = "ask-message";
   message.dataset.role = role;
   label.textContent = role === "user" ? "You" : role === "error" ? "Unavailable" : "Portfolio guide";
-  body.textContent = content;
+  if (role !== "assistant") {
+    body.textContent = content;
+  }
 
   message.append(label, body);
   chatLog.append(message);

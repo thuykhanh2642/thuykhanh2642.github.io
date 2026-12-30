@@ -139,7 +139,7 @@ export default {
           },
           contents,
           generationConfig: {
-            maxOutputTokens: 350,
+            maxOutputTokens: 1024,
             temperature: 0.3,
           },
           store: false,
