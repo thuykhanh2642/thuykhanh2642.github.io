@@ -6,7 +6,7 @@ tags: []
 
 # Portfolio Chat Worker
 
-This Cloudflare Worker powers `ask.html`. It accepts questions only from the configured portfolio origin, rate-limits requests, and sends the approved portfolio knowledge base to Gemini. Accepted questions and their replies (or failures) are saved in Cloudflare D1 and shown in the private `/admin/` dashboard.
+This Cloudflare Worker powers `ask.html`. It accepts questions only from the configured portfolio origin, rate-limits requests, and sends the approved portfolio knowledge base to Gemini. If Gemini fails or takes longer than 10 seconds, a Cloudflare Workers AI model answers instead. Accepted questions and their replies (or failures) are saved in Cloudflare D1 and shown in the private `/admin/` dashboard.
 
 ## Conversation dashboard
 
@@ -52,6 +52,8 @@ Run these steps from `worker/` after approval to enable logging on the live site
 As of October 2, 2026, the visitor notice and visit IDs are published, the real database is bound and migrated, and the Worker is deployed with its hourly cleanup schedule. Live logging was verified with two non-private deployment test questions and replies grouped into one visit. At the user's request, the owner password minimum is now 10 characters; secret existence alone is insufficient. Verify `/admin/api/session` returns 401 without an owner cookie and sign in at the live dashboard. Keep deployment test records unless deletion is explicitly approved.
 
 `GEMINI_MODEL` defaults to the free-tier `gemini-3.1-flash-lite`; update it in `wrangler.jsonc` if you want to use a different Gemini model.
+
+`BACKUP_MODEL` answers when Gemini fails. It uses the `AI` binding and needs no API key, and it draws on the Workers AI daily free allowance (about 66 of 10,000 neurons for a typical answer). `npm run dev` calls the real model, so you must be signed in to Wrangler.
 
 Gemini's free tier may use submitted data to improve Google products. The Ask page tells visitors not to include private information.
 

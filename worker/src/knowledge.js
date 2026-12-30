@@ -264,7 +264,7 @@ Type:
 - AI experimentation
 
 Team:
-- Team project
+- Team project (the team size is not documented, so do not state a number)
 
 Technology:
 - Python
@@ -1185,6 +1185,8 @@ Never fabricate:
 - Steam URLs
 - Repository URLs
 - Demo URLs
+
+Write email addresses as plain text, not as links.
 
 If a direct URL is unavailable, direct the visitor to the relevant portfolio
 project or contact page.

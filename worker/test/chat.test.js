@@ -141,41 +141,52 @@ test("failed and malformed upstream responses preserve the visitor question", as
   assert.equal(row.count, 2);
 });
 
-test("a stalled or overloaded upstream is retried once and saved as one answered question", async () => {
+function backupAnswer(answer = "Backup answer.") {
+  env.BACKUP_MODEL = "@cf/test/backup";
+  env.AI = { run: mock.fn(async () => ({ choices: [{ message: { content: answer } }] })) };
+  return env.AI.run;
+}
+
+test("the backup model answers when Gemini stalls, is overloaded, or is over quota", async () => {
   const limits = [];
   mock.method(AbortSignal, "timeout", (ms) => { limits.push(ms); return new AbortController().signal; });
   const failures = [
     async () => { throw new DOMException("timed out", "TimeoutError"); },
     async () => new Response("overloaded", { status: 503 }),
+    async () => new Response("quota", { status: 429 }),
   ];
   for (const fail of failures) {
-    let calls = 0;
-    const upstream = mock.method(globalThis, "fetch", async () => {
-      calls += 1;
-      return calls === 1 ? fail() : Response.json({ candidates: [{ content: { parts: [{ text: "Recovered." }] } }] });
-    });
+    const backup = backupAnswer();
+    const upstream = mock.method(globalThis, "fetch", fail);
     const response = await ask();
     assert.equal(response.status, 200);
-    assert.equal((await response.json()).answer, "Recovered.");
-    assert.equal(upstream.mock.callCount(), 2);
+    assert.equal((await response.json()).answer, "Backup answer.");
+    assert.equal(upstream.mock.callCount(), 1);
+    const [model, input] = backup.mock.calls[0].arguments;
+    assert.equal(model, "@cf/test/backup");
+    assert.equal(input.messages[0].role, "system");
+    assert.deepEqual(input.messages.at(-1), { role: "user", content: "What did Khanh build?" });
     upstream.mock.restore();
   }
   const rows = database.prepare("SELECT status FROM chat_turns").all();
-  assert.deepEqual(rows.map((row) => row.status), ["answered", "answered"]);
-  // The page gives up after 45 seconds, so both attempts must finish well before that.
+  assert.deepEqual(rows.map((row) => row.status), ["answered", "answered", "answered"]);
+  // The page gives up after 45 seconds, so both models must finish well before that.
   assert.ok(limits[0] + limits[1] <= 40000);
 });
 
-test("upstream attempts stop at two, and rejected requests are not retried", async () => {
-  let upstream = mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
+test("the backup model is not used when Gemini answers", async () => {
+  const backup = backupAnswer();
+  upstreamAnswer("Gemini answer.");
+  assert.equal((await (await ask()).json()).answer, "Gemini answer.");
+  assert.equal(backup.mock.callCount(), 0);
+});
+
+test("the question is saved as failed when both models fail", async () => {
+  backupAnswer();
+  env.AI.run = async () => { throw new Error("allowance used"); };
+  mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
   assert.equal((await ask()).status, 502);
-  assert.equal(upstream.mock.callCount(), 2);
-  for (const status of [400, 429]) {
-    upstream.mock.restore();
-    upstream = mock.method(globalThis, "fetch", async () => new Response("rejected", { status }));
-    assert.equal((await ask()).status, 502);
-    assert.equal(upstream.mock.callCount(), 1);
-  }
+  assert.equal(database.prepare("SELECT status FROM chat_turns").get().status, "failed");
 });
 
 test("invalid IDs, questions, bodies, and disallowed origins are not saved", async () => {

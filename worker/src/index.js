@@ -5,8 +5,12 @@ import { clientKey, readJson } from "./request.js";
 
 const MAX_QUESTION_LENGTH = 800;
 const MAX_HISTORY_MESSAGES = 6;
-// Gemini usually replies in seconds but can stall. Together these stay below the page's 45-second limit.
-const UPSTREAM_TIMEOUTS_MS = [12000, 25000];
+const MAX_ANSWER_TOKENS = 1024;
+const TEMPERATURE = 0.3;
+// Gemini usually replies in seconds but can stall for minutes, so a second model takes over.
+// Together these stay below the page's 45-second limit.
+const GEMINI_TIMEOUT_MS = 10000;
+const BACKUP_TIMEOUT_MS = 25000;
 
 function json(body, status, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -58,28 +62,58 @@ function outputText(response) {
     .trim();
 }
 
-async function requestAnswer(env, body) {
+async function askGemini(env, messages) {
   const model = encodeURIComponent(env.GEMINI_MODEL);
-  for (const [attempt, timeout] of UPSTREAM_TIMEOUTS_MS.entries()) {
-    try {
-      const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        signal: AbortSignal.timeout(timeout),
-        headers: {
-          "x-goog-api-key": env.GEMINI_API_KEY,
-          "Content-Type": "application/json",
-        },
-        body,
-      });
-      if (upstream.ok) return outputText(await upstream.json());
-      console.error("Gemini request failed", upstream.status, "attempt", attempt + 1);
-      // Rejected requests, including quota limits, would fail again.
-      if (upstream.status < 500) return null;
-    } catch (error) {
-      console.error("Gemini request failed", error?.name, "attempt", attempt + 1);
-    }
+  const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST",
+    signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+    headers: {
+      "x-goog-api-key": env.GEMINI_API_KEY,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: PORTFOLIO_INSTRUCTIONS }],
+      },
+      contents: messages.map((message) => ({
+        role: message.role === "assistant" ? "model" : "user",
+        parts: [{ text: message.content }],
+      })),
+      generationConfig: {
+        maxOutputTokens: MAX_ANSWER_TOKENS,
+        temperature: TEMPERATURE,
+      },
+      store: false,
+    }),
+  });
+  if (!upstream.ok) throw new Error(`status ${upstream.status}`);
+  return outputText(await upstream.json());
+}
+
+async function askBackup(env, messages) {
+  const result = await env.AI.run(env.BACKUP_MODEL, {
+    messages: [{ role: "system", content: PORTFOLIO_INSTRUCTIONS }, ...messages],
+    max_tokens: MAX_ANSWER_TOKENS,
+    temperature: TEMPERATURE,
+    chat_template_kwargs: { enable_thinking: false },
+  }, { signal: AbortSignal.timeout(BACKUP_TIMEOUT_MS) });
+  return (result.choices?.[0]?.message?.content || "").trim();
+}
+
+// Returns the answer, an empty string if the model had nothing to say, or null if no model responded.
+async function requestAnswer(env, messages) {
+  try {
+    return await askGemini(env, messages);
+  } catch (error) {
+    console.error("Gemini request failed", error?.name, error?.message);
   }
-  return null;
+  if (!env.AI || !env.BACKUP_MODEL) return null;
+  try {
+    return await askBackup(env, messages);
+  } catch (error) {
+    console.error("Backup model failed", error?.name, error?.message);
+    return null;
+  }
 }
 
 export default {
@@ -141,26 +175,8 @@ export default {
     if (!turnId) {
       return json({ error: "The assistant has reached its daily limit. Please try again tomorrow, or use the contact page." }, 429, corsHeaders);
     }
-    const contents = [
-      ...history.map((message) => ({
-        role: message.role === "assistant" ? "model" : "user",
-        parts: [{ text: message.content }],
-      })),
-      { role: "user", parts: [{ text: question }] },
-    ];
-
     const unavailable = "The assistant is temporarily unavailable. Please try again later.";
-    const answer = await requestAnswer(env, JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: PORTFOLIO_INSTRUCTIONS }],
-      },
-      contents,
-      generationConfig: {
-        maxOutputTokens: 1024,
-        temperature: 0.3,
-      },
-      store: false,
-    }));
+    const answer = await requestAnswer(env, [...history, { role: "user", content: question }]);
     let failure;
     if (answer === null) failure = unavailable;
     else if (!answer) failure = "The assistant did not return an answer. Please try again.";

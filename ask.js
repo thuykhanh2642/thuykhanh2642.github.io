@@ -30,7 +30,8 @@ function scrollChat() {
 function safeLink(href) {
   try {
     const url = new URL(href, window.location.href);
-    return ["http:", "https:", "mailto:"].includes(url.protocol) ? url : null;
+    // A username in a web address (https://name@example.com) is a mistyped email or a disguised link.
+    return ["http:", "https:", "mailto:"].includes(url.protocol) && !url.username ? url : null;
   } catch {
     return null;
   }
