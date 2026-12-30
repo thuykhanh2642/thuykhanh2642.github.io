@@ -5,6 +5,8 @@ import { readJson } from "./request.js";
 
 const MAX_QUESTION_LENGTH = 800;
 const MAX_HISTORY_MESSAGES = 6;
+// Gemini usually replies in seconds but can stall. Together these stay below the page's 45-second limit.
+const UPSTREAM_TIMEOUTS_MS = [12000, 25000];
 
 function json(body, status, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -54,6 +56,30 @@ function outputText(response) {
     .map((part) => part.text || "")
     .join("\n")
     .trim();
+}
+
+async function requestAnswer(env, body) {
+  const model = encodeURIComponent(env.GEMINI_MODEL);
+  for (const [attempt, timeout] of UPSTREAM_TIMEOUTS_MS.entries()) {
+    try {
+      const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        signal: AbortSignal.timeout(timeout),
+        headers: {
+          "x-goog-api-key": env.GEMINI_API_KEY,
+          "Content-Type": "application/json",
+        },
+        body,
+      });
+      if (upstream.ok) return outputText(await upstream.json());
+      console.error("Gemini request failed", upstream.status, "attempt", attempt + 1);
+      // Rejected requests, including quota limits, would fail again.
+      if (upstream.status < 500) return null;
+    } catch (error) {
+      console.error("Gemini request failed", error?.name, "attempt", attempt + 1);
+    }
+  }
+  return null;
 }
 
 export default {
@@ -122,39 +148,20 @@ export default {
     ];
 
     const unavailable = "The assistant is temporarily unavailable. Please try again later.";
-    let answer;
+    const answer = await requestAnswer(env, JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: PORTFOLIO_INSTRUCTIONS }],
+      },
+      contents,
+      generationConfig: {
+        maxOutputTokens: 1024,
+        temperature: 0.3,
+      },
+      store: false,
+    }));
     let failure;
-    try {
-      const model = encodeURIComponent(env.GEMINI_MODEL);
-      const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        signal: AbortSignal.timeout(35000),
-        headers: {
-          "x-goog-api-key": env.GEMINI_API_KEY,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: PORTFOLIO_INSTRUCTIONS }],
-          },
-          contents,
-          generationConfig: {
-            maxOutputTokens: 1024,
-            temperature: 0.3,
-          },
-          store: false,
-        }),
-      });
-      if (!upstream.ok) {
-        console.error("Gemini request failed", upstream.status);
-        failure = unavailable;
-      } else {
-        answer = outputText(await upstream.json());
-        if (!answer) failure = "The assistant did not return an answer. Please try again.";
-      }
-    } catch {
-      failure = unavailable;
-    }
+    if (answer === null) failure = unavailable;
+    else if (!answer) failure = "The assistant did not return an answer. Please try again.";
     try {
       await recordResult(env, turnId, failure ? null : answer, failure || null);
     } catch {
