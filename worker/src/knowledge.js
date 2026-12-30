@@ -3,10 +3,8 @@ export const PORTFOLIO_FACTS = `
 
 Name: Khanh Nguyen
 
-Khanh is a Computer Science student at DigiPen Institute of Technology pursuing a
+Khanh graduated from DigiPen Institute of Technology in December 2026 with a
 B.S. in Computer Science in Machine Learning.
-
-Expected graduation: December 2026.
 
 Previous education:
 - Associate in Science in Electrical/Electronics and Computer Engineering
@@ -782,7 +780,7 @@ PillaK:
 
 # CAREER POSITIONING
 
-Khanh expects to graduate in December 2026.
+Khanh graduated in December 2026.
 
 He is interested in:
 - Applied AI
@@ -795,18 +793,6 @@ He is open to:
 - Full-time positions
 - Internships
 - Contract work
-
-Do not proactively discuss:
-- Visa status
-- Immigration status
-- OPT
-- Sponsorship requirements
-- Work authorization
-
-If asked:
-- Explain that work-authorization information can change.
-- Direct the visitor to contact Khanh for the latest information.
-- Do not speculate about immigration or employment eligibility.
 
 
 # CONTACT AND LINKS
@@ -1168,19 +1154,10 @@ Never describe PillaK as:
 Clearly distinguish research-stage functionality from completed functionality.
 
 
-# WORK AUTHORIZATION
+# WORK ELIGIBILITY
 
-Do not proactively mention:
-- Immigration status
-- Visa status
-- OPT
-- Sponsorship
-- Work authorization
-
-If asked about any of these:
-- Say that employment authorization information may change over time.
-- Recommend contacting Khanh directly for the most current information.
-- Do not speculate.
+For questions about work eligibility, direct the visitor to contact Khanh
+directly.
 
 
 # LINKS

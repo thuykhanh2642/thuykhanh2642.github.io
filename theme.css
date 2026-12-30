@@ -107,7 +107,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-2);outline-o
 
 .media-slot,.preview-frame,.steam-shot-frame,.image-frame,.proof-frame{background:var(--panel-strong);border-color:var(--line);box-shadow:none}
 .media-slot{background:var(--panel-strong);border-style:dashed}
-.preview-frame video,.preview-frame img,.steam-shot-frame img,.image-card img,.proof-frame img{border-color:var(--line);background:var(--bg-2)}
+.preview-frame video,.preview-frame img,.steam-shot-frame img,.image-card img,.proof-frame video,.proof-frame img{border-color:var(--line);background:var(--bg-2)}
 .steam-shot-frame:hover,.steam-shot-frame:focus-visible,.preview-frame:hover,.preview-frame:focus-visible,.image-frame:hover,.image-frame:focus-visible,.proof-frame:hover,.proof-frame:focus-visible{background:var(--surface-soft)}
 .image-caption{background:var(--panel-strong);border-color:var(--line)}
 .proof-metric{color:var(--accent-2);background:var(--accent-soft);border-color:var(--line)}

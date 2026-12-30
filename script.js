@@ -42,6 +42,13 @@ if (yearNode) {
   yearNode.textContent = new Date().getFullYear();
 }
 
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("video[autoplay]").forEach((video) => {
+    video.removeAttribute("autoplay");
+    video.pause();
+  });
+}
+
 const quietHome = document.querySelector(".quiet-home");
 const canUsePointerMotion = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
 

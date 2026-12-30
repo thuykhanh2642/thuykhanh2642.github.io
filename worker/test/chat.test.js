@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, mock, test } from "node:test";
 import worker from "../src/index.js";
+import { clientKey } from "../src/request.js";
 
 const ownerOrigin = "https://chat.example";
 const portfolioOrigin = "https://portfolio.example";
@@ -200,4 +201,37 @@ test("conversation lists and long transcripts are paginated without truncating a
   const nextTurns = await (await worker.fetch(request(`/admin/api/conversations/${visitId}?offset=100`, { cookie }), env)).json();
   assert.equal(nextTurns.turns.length, 5);
   assert.equal((await worker.fetch(request("/admin/api/conversations?offset=-1", { cookie }), env)).status, 400);
+});
+
+test("the site-wide daily limit stops new questions before they reach Gemini", async () => {
+  env.DAILY_QUESTION_LIMIT = "2";
+  const upstream = mock.method(globalThis, "fetch", async () => Response.json({ candidates: [{ content: { parts: [{ text: "ok" }] } }] }));
+  const statuses = (await Promise.all([ask(), ask(), ask()])).map((response) => response.status).sort();
+  assert.deepEqual(statuses, [200, 200, 429]);
+  assert.match((await (await ask()).json()).error, /daily limit/);
+  assert.equal(upstream.mock.callCount(), 2);
+  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM chat_turns").get().count, 2);
+  database.prepare("UPDATE chat_turns SET created_at = created_at - ?").run(25 * 60 * 60 * 1000);
+  assert.equal((await ask()).status, 200);
+});
+
+test("a missing or invalid daily limit falls back to the default instead of removing the cap", async () => {
+  upstreamAnswer();
+  const insert = database.prepare("INSERT INTO chat_turns (id, conversation_id, created_at, question) VALUES (?, ?, ?, ?)");
+  for (let index = 0; index < 200; index += 1) insert.run(crypto.randomUUID(), visitId, Date.now(), "q");
+  for (const value of [undefined, "abc", "0", "-5"]) {
+    env.DAILY_QUESTION_LIMIT = value;
+    assert.equal((await ask()).status, 429);
+  }
+});
+
+test("rate limits group IPv6 addresses by /64 and keep IPv4 addresses separate", () => {
+  const key = (ip) => clientKey(new Request(ownerOrigin, { headers: ip ? { "cf-connecting-ip": ip } : {} }));
+  assert.equal(key("2001:db8:1:2:aaaa::1"), key("2001:0DB8:0001:0002:ffff:1:2:3"));
+  assert.equal(key("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.equal(key("2001:db8::"), key("2001:db8:0:0:9::1"));
+  assert.notEqual(key("2001:db8:1:2::1"), key("2001:db8:1:3::1"));
+  assert.equal(key("::ffff:192.0.2.7"), "192.0.2.7");
+  assert.notEqual(key("192.0.2.7"), key("192.0.2.8"));
+  assert.equal(key(""), "anonymous");
 });

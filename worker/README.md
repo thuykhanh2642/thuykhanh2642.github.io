@@ -16,6 +16,7 @@ This Cloudflare Worker powers `ask.html`. It accepts questions only from the con
 - An anonymous visit ID is saved in browser session storage. It survives page refreshes but is not a visitor identity; an older tab without the ID creates a separate visit per question. Past conversations cannot be recovered.
 - No visitor names, emails, or IP addresses are saved in the transcript database. IPs are used only by the existing request rate limiter.
 - Messages older than 30 days are excluded from dashboard queries immediately. An hourly scheduled job removes expired rows; physical deletion can lag the cutoff by up to an hour. Cloudflare's database backup/Time Travel retention is separate from active records.
+- Questions are limited to 12 per minute per visitor (IPv6 visitors are grouped by /64 network) and to `DAILY_QUESTION_LIMIT` (default 200) across the whole site in any 24 hours. Change the daily limit in `wrangler.jsonc`.
 - Sign-in attempts are rate-limited. Owner sessions expire after eight hours, use signed HttpOnly, SameSite cookies (Secure in production), and are not saved in browser local storage. Signing out clears the browser cookie; changing the Worker password invalidates all signed sessions.
 - The dashboard and its API use `no-store` caching, no-index headers, a content security policy, and plain-text rendering of visitor messages. Public visitors cannot read transcripts, even if they know a visit ID. The login page itself is public.
 

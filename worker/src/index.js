@@ -1,7 +1,7 @@
 import { PORTFOLIO_INSTRUCTIONS } from "./knowledge.js";
 import { handleAdmin } from "./admin.js";
 import { purgeExpiredConversations, recordQuestion, recordResult, UUID_PATTERN } from "./conversations.js";
-import { readJson } from "./request.js";
+import { clientKey, readJson } from "./request.js";
 
 const MAX_QUESTION_LENGTH = 800;
 const MAX_HISTORY_MESSAGES = 6;
@@ -82,8 +82,7 @@ export default {
       return json({ error: "The assistant is not configured yet." }, 503, corsHeaders);
     }
 
-    const rateKey = request.headers.get("cf-connecting-ip") || "anonymous";
-    const rateLimit = await env.CHAT_RATE_LIMITER.limit({ key: rateKey });
+    const rateLimit = await env.CHAT_RATE_LIMITER.limit({ key: clientKey(request) });
     if (!rateLimit.success) {
       return json({ error: "Please wait a moment before asking another question." }, 429, corsHeaders);
     }
@@ -112,6 +111,9 @@ export default {
     } catch {
       console.error("Conversation storage is unavailable");
       return json({ error: "The assistant is temporarily unavailable. Please try again later." }, 503, corsHeaders);
+    }
+    if (!turnId) {
+      return json({ error: "The assistant has reached its daily limit. Please try again tomorrow, or use the contact page." }, 429, corsHeaders);
     }
     const contents = [
       ...history.map((message) => ({

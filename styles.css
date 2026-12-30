@@ -268,10 +268,7 @@ h1{
   padding:16px;
 }
 .hero-preview-card .preview-video{
-  aspect-ratio:4 / 3;
-}
-.hero-preview-card .preview-video img{
-  object-fit:cover;
+  aspect-ratio:3 / 2;
 }
 .project-card{
   display:flex;
@@ -474,6 +471,7 @@ h1{
   padding:16px;
   background:linear-gradient(180deg,rgba(18,35,58,.92),rgba(8,18,30,.96));
 }
+.proof-frame video,
 .proof-frame img{
   width:100%;
   height:auto;
@@ -483,6 +481,7 @@ h1{
 .proof-frame-tall{
   aspect-ratio:16 / 9;
 }
+.proof-frame-tall video,
 .proof-frame-tall img{
   width:100%;
   height:100%;

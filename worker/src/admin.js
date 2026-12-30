@@ -1,5 +1,5 @@
 import { RETENTION_DAYS, retentionCutoff, UUID_PATTERN } from "./conversations.js";
-import { readJson } from "./request.js";
+import { clientKey, readJson } from "./request.js";
 
 const SESSION_SECONDS = 8 * 60 * 60;
 const COOKIE_NAME = "portfolio_admin";
@@ -73,7 +73,7 @@ async function api(request, env, url) {
   }
 
   if (url.pathname === "/admin/api/login" && request.method === "POST") {
-    const key = `admin:${request.headers.get("cf-connecting-ip") || "anonymous"}`;
+    const key = `admin:${clientKey(request)}`;
     if (!(await env.CHAT_RATE_LIMITER.limit({ key })).success) {
       return json({ error: "Too many sign-in attempts. Wait a minute and try again." }, 429);
     }
