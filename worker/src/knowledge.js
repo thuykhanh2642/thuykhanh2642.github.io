@@ -3,10 +3,10 @@ export const PORTFOLIO_FACTS = `
 
 Name: Khanh Nguyen
 
-Khanh is a Computer Science student at DigiPen Institute of Technology pursuing a
+Khanh is a Computer Science graduate of DigiPen Institute of Technology with a
 B.S. in Computer Science in Machine Learning.
 
-Expected graduation: December 2026.
+Graduated: December 2026.
 
 Previous education:
 - Associate in Science in Electrical/Electronics and Computer Engineering
@@ -538,6 +538,9 @@ Type:
 - Medication recognition
 - Product-oriented AI
 
+Team:
+- Solo
+
 Status:
 - Early research
 - Dataset discovery
@@ -782,7 +785,7 @@ PillaK:
 
 # CAREER POSITIONING
 
-Khanh expects to graduate in December 2026.
+Khanh graduated in December 2026.
 
 He is interested in:
 - Applied AI
