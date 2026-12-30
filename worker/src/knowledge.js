@@ -816,6 +816,7 @@ Profiles:
 - LinkedIn: https://www.linkedin.com/in/khanh-n-468631223/
 
 Project repositories and releases:
+- XFC RL Controller (team repository): https://github.com/Jort12/Fuzzy-Comp
 - Stock Prediction Model: https://github.com/thuykhanh2642/StockModel
 - Task Parser Assistant: https://github.com/thuykhanh2642/Task-Parser-Assistant
 - Caro: Five in a Row: https://github.com/thuykhanh2642/Caro-Five-in-a-roll
@@ -825,7 +826,7 @@ Email:
 - kyle.nguyen@digipen.edu
 - thuykhanh2642@gmail.com
 
-No public repository URL is currently listed for XFC, ZeroDCE, Shifter, Sky
+No public repository URL is currently listed for ZeroDCE, Shifter, Sky
 Slinger, or PillaK. Do not substitute Khanh's general GitHub profile for a missing project
 repository.
 
