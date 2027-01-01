@@ -98,8 +98,10 @@ main > section + section{margin-top:6rem}
 .feature{display:grid;grid-template-columns:1.25fr 1fr;gap:3.5rem;align-items:center;margin-top:2rem}
 .feature-flip{grid-template-columns:1fr 1.6fr;margin-top:4.5rem}
 .feature-flip > figure{order:1}
-.feature h3{margin-bottom:.9rem;font-size:1.6rem}
-.brief-list{display:grid;grid-template-columns:1.5fr 1.25fr 1fr;gap:2.5rem 3rem;margin:5rem 0 1.5rem}
+.feature-wide{margin-top:4.5rem}
+.feature-wide .columns{display:grid;grid-template-columns:1fr 1fr;gap:0 3.5rem;margin-bottom:1rem}
+.feature h3,.feature-wide h3{margin-bottom:.9rem;font-size:1.6rem}
+.brief-list{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:2.5rem 3rem;margin:5rem 0 1.5rem}
 .brief-list h3{margin-bottom:.6rem}
 .brief-list p{margin:0}
 .aside{display:grid;grid-template-columns:1fr 2fr;gap:1rem 3.5rem}
@@ -114,9 +116,11 @@ main > section + section{margin-top:6rem}
 
 /* Project stories */
 .story > h1{max-width:16em;margin-bottom:1.5rem}
-.story h2{margin:3.5rem 0 .9rem}
+.story h1 + .when{margin-bottom:1.25rem}
+.story h2{scroll-margin-top:1.5rem;margin:3.5rem 0 .9rem}
 .story > .wide{max-width:56rem;margin-block:2.25rem}
 .story > .wide + .wide{margin-top:1.25rem}
+.story > .full{margin-block:1.75rem 2.25rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .table-wrap{max-width:46rem;margin:1.5rem 0;overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:left;line-height:1.45}
@@ -148,8 +152,9 @@ h1 + .lead{margin-top:1.5rem}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 @media (max-width:860px){
-  .intro-body,.feature,.feature-flip,.entry.has-media,.aside{grid-template-columns:1fr;gap:1.75rem}
+  .intro-body,.feature-wide .columns,.feature,.feature-flip,.entry.has-media,.aside{grid-template-columns:1fr;gap:1.75rem}
   .feature-flip > figure{order:0}
+  .feature-wide .columns{gap:0}
   .brief-list{grid-template-columns:1fr;gap:2.25rem;margin-top:4rem}
   main > section + section{margin-top:4.5rem}
 }
@@ -163,7 +168,7 @@ h1 + .lead{margin-top:1.5rem}
   .contact{display:block;font-size:1.0625rem}
   .contact dt{margin-top:1.25rem}
   .contact dd,.links li{margin:0}
-  .contact a,.links a,.more a,.intro-links a:not(.button),.feature h3 a,.brief-list h3 a{display:inline-block;padding-block:.6rem}
+  .contact a,.links a,.more a,.intro-links a:not(.button),.feature h3 a,.feature-wide h3 a,.brief-list h3 a{display:inline-block;padding-block:.6rem}
   .site-foot .foot-mail{font-size:1.125rem}
   .table-wrap th,.table-wrap td{padding-right:.75rem}
   .numbers td,.numbers thead th:not(:first-child){padding-right:0;padding-left:.5rem}

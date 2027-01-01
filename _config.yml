@@ -3,4 +3,5 @@ exclude:
   - DESIGN.md
   - PRODUCT.md
   - README.md
+  - notes/
   - worker/

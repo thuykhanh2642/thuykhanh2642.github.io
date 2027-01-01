@@ -395,23 +395,40 @@ Results, tested on days the forecasts had not seen:
   one-line rule got 52.4% on the same days. It did not pass.
 
 Direction research:
-- Seventeen tests looked for a way to predict direction. Sixteen missed pass
+- Seventeen later tests looked for a way to predict direction. Sixteen missed pass
   marks set beforehand. The seventeenth passed, then found nothing in its final
   check on reserved stocks.
 - Conclusion: nothing tried so far predicts direction usefully.
-- The tests were run with help from Claude, an AI assistant. No one has reviewed
-  the direction tests independently.
+- No one has reviewed the direction tests independently.
 
-First version (2024-2025):
-- A Streamlit dashboard for predicting short-term stock direction.
-- Model progression: Linear, Ridge and Lasso Regression, exploratory clustering,
-  Random Forest, XGBoost, and GPU-accelerated Random Forest using cuML.
+How it started (2024):
+- A group project of 3 people to predict whether a stock would go up or down.
+- Model progression: linear regression, Lasso (L1), Ridge (L2), random forests as
+  a classifier and as a regressor, GPU training with cuML, then XGBoost.
 - Features included RSI, MACD, Bollinger Bands, moving averages, EMA, lagged
   prices, returns, volatility, OBV and VWAP.
-- Validation used TimeSeriesSplit, walk-forward-style evaluation,
-  RandomizedSearchCV and GridSearchCV.
+- The team also tried to measure and interpret volatility.
+- It had a Streamlit dashboard.
 - One early experiment recorded about 0.76 F1 for upward price movement and
   about 0.69 weighted F1 overall.
+
+What went wrong in the early versions:
+- Target leakage: the code asked whether today's close was higher than
+  yesterday's, while some features were made from today's close.
+- Overfitting: models did far better on their training days than on new days, and
+  the results page graded them on days they had trained on.
+- Replayed on five stocks, the March 2025 version gets about 60% of unseen days
+  right on its own question, and about 50% when asked about the next day.
+
+How it came back (2026):
+- In April 2026 Khanh returned to it on his own fork, changed the target to the
+  next day's close, and held back the last 20% of days for testing. Google's
+  accuracy was 51%.
+- In December 2026 someone asked him to build a premarket screener. Building it
+  reminded him of this project, so he connected the two and rebuilt StockModel as
+  a web app. The screener became its Movers page.
+- The range forecast is the volatility idea from 2024, and its model is a linear
+  regression.
 
 Important:
 - The 0.76 and 0.69 F1 scores belong to one early experiment. If you mention
@@ -423,6 +440,39 @@ Safety:
 - Never imply guaranteed returns.
 - Never imply that Khanh has developed a reliable method of predicting future
   stock prices.
+
+
+## Market Prescreener
+
+Type:
+- Premarket stock screener
+
+Team:
+- Solo, built in December 2026 because someone asked Khanh for it. Do not guess
+  who asked.
+
+Technology:
+- Python
+- Streamlit
+- yFinance
+- Ollama with a local language model
+- Firecrawl for web search
+- SQLite
+- Docker
+
+What it does:
+- Checks about 5,900 US stocks for big moves before the market opens and ranks
+  the 20 biggest.
+- Collects news on each one, and a language model on Khanh's own PC writes up what
+  may explain the move, with links to its sources.
+- Says so when it finds no reason for a move.
+- Can run on a home server and be read from a phone.
+
+Connection to StockModel:
+- It led Khanh back to StockModel, where it is now the Movers page.
+
+Important:
+- It is a research tool. It gives no buy or sell advice and places no orders.
 
 
 ## ZeroDCE Low-Light Enhancement
@@ -813,6 +863,7 @@ Profiles:
 Project repositories and releases:
 - XFC RL Controller (team repository): https://github.com/Jort12/Fuzzy-Comp
 - StockModel: https://github.com/thuykhanh2642/StockModel
+- Market Prescreener: https://github.com/thuykhanh2642/Market-Prescreener
 - Task Parser Assistant: https://github.com/thuykhanh2642/Task-Parser-Assistant
 - Caro: Five in a Row: https://github.com/thuykhanh2642/Caro-Five-in-a-roll
 - Shifter on Steam: https://store.steampowered.com/app/3091540/Shifter/

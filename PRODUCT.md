@@ -44,7 +44,7 @@ The portfolio is centered on a specific body of work: a reinforcement learning c
 
 - XFC visuals and artifacts are in `XFC/`, including gameplay GIFs, a training video, pipeline diagram, dashboards, trajectories, reward curves, and scenario results.
 - Shifter visuals and its Steam trailer are in `Shifter/`.
-- Stock application screenshots are `screenshot1.png`, `screenshot2.png`, and `screenshot3.png`; they document the interface and include placeholder/demo output.
+- Current StockModel screenshots are in `StockModel/`, one light and one dark version of each view. `screenshot1.png`, `screenshot2.png`, and `screenshot3.png` show the Streamlit dashboard as it was in April 2026.
 - The resume is `KhanhNguyen_Resume.pdf`.
 - The site links to the Task Parser Assistant repository, the ZeroDCE project repository, the Kessler Game environment, GitHub, LinkedIn, and the Shifter Steam page.
 

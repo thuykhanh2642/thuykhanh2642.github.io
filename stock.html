@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
-  <meta name="description" content="A local stock research app by Khanh Nguyen, with an honest account of which forecasts held up and which did not.">
-  <title>StockModel by Khanh Nguyen</title>
+  <meta name="description" content="How a 2024 group project on predicting stocks went wrong, came back, and turned into an app. By Khanh Nguyen.">
+  <title>StockModel: trying to predict stock prices</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/stock.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="StockModel by Khanh Nguyen">
-  <meta property="og:description" content="A local stock research app by Khanh Nguyen, with an honest account of which forecasts held up and which did not.">
+  <meta property="og:title" content="StockModel: trying to predict stock prices">
+  <meta property="og:description" content="How a 2024 group project on predicting stocks went wrong, came back, and turned into an app. By Khanh Nguyen.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/stock.html">
-  <meta property="og:image" content="https://thuykhanh2642.github.io/screenshot1.png">
-  <meta property="og:image:alt" content="The first StockModel dashboard.">
+  <meta property="og:image" content="https://thuykhanh2642.github.io/StockModel/share.jpg">
+  <meta property="og:image:alt" content="StockModel’s chart page for Google.">
   <meta name="twitter:card" content="summary_large_image">
   <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,12 +38,45 @@
 
   <main id="main" class="page">
     <article class="story">
-      <h1>StockModel</h1>
-      <p class="lead">I wanted to know if I could predict whether a stock goes up or down. So far I can’t, at least not usefully. Trying to find out turned into a research app that I still work on.</p>
-      <p>It runs on my computer and opens in the browser. It charts daily prices, scans about 5,900 stocks before the market opens, and records each forecast before the outcome is known. Nothing is edited afterwards. <a href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">The code and the test results are on GitHub.</a></p>
+      <h1>Trying to predict stock prices</h1>
+      <p class="when">Updated December 31, 2026</p>
+      <p class="lead">StockModel started in 2024 as a group project to guess whether a stock would go up or down. It took two years, and a request from someone else, to get to the part that can be predicted.</p>
 
-      <h2>What the tests say</h2>
-      <p>Each forecast was tested on days it hadn’t seen.</p>
+      <h2>2024: the group project</h2>
+      <p>There were three of us, and we began with a linear regression. Then we tried Lasso (L1) and Ridge (L2), which hold a model back from fitting noise. After that came random forests, as a classifier and as a regressor. I wanted to train on the GPU, so I moved on to cuML, and then to XGBoost.</p>
+      <p>Along the way we kept adding features: RSI, MACD, Bollinger bands, moving averages, past closing prices. We also tried to measure volatility and work out what it was telling us. That turned out to be the useful part, but not until much later.</p>
+
+      <h2>Scores that were too good</h2>
+      <p>One experiment reached an F1 score of 0.76 on up days. Two problems can hide behind a number like that, and we had both.</p>
+      <p><strong>Target leakage.</strong> The code asked whether today’s close was higher than yesterday’s, but some of its features were made from today’s close. The model could already see part of the answer. Replayed on five stocks, the March 2025 version gets about 60% of unseen days right. Ask the same model about the next day, and it gets about 50%.</p>
+      <p><strong>Overfitting.</strong> Google was the worst case in that replay. Its next-day model got 99% of its training days right, and 50% of the days it hadn’t seen. Our results page made this hard to notice, because it graded the model on days it had trained on.</p>
+
+      <h2>April 2026: a better question</h2>
+      <p>I came back to it on my own fork. I changed the target to the next day’s close, and held back the last 20% of days so the model was only graded on days it had never seen.</p>
+      <p>Google came out at 51%. Saying “up” every day would have scored 50%.</p>
+      <figure class="wide"><a href="screenshot2.png"><img src="screenshot2.png" width="3718" height="1299" loading="lazy" alt="The Streamlit dashboard: accuracy 0.509, a chart of predictions, and a confusion matrix."></a><figcaption>The dashboard in April 2026, with Google’s accuracy of 0.509.</figcaption></figure>
+
+      <h2 id="prescreener">December 2026: the prescreener</h2>
+      <p>Someone asked me to build a tool that finds the stocks making big moves before the market opens, and the news behind them. I made it as a separate project, <a href="projects.html#prescreener">Market Prescreener</a>.</p>
+      <p>Working on it made me think of the stock project from two years earlier. The prescreener could find stocks, and StockModel could study them, so I connected the two.</p>
+      <p>I rebuilt StockModel for this. A FastAPI server and a plain JavaScript page replaced Streamlit, and the prescreener became its Movers page.</p>
+      <figure class="full">
+          <a class="in-light" href="StockModel/movers-light.webp"><img src="StockModel/movers-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s movers page: 20 stocks with big moves before the market opened, and notes on the one that is selected."></a>
+          <a class="in-dark" href="StockModel/movers-dark.webp"><img src="StockModel/movers-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s movers page: 20 stocks with big moves before the market opened, and notes on the one that is selected."></a>
+        <figcaption>The prescreener inside StockModel, with the scan from 9:15 on December 31, New York time.</figcaption>
+      </figure>
+
+      <h2>What can be predicted</h2>
+      <p>I also went back to direction. I ran seventeen tests, using prices, interest rates, insider trades, analyst ratings and company financials, and wrote down what would count as a pass before seeing each result. Sixteen missed. The seventeenth passed, then found nothing in a final check on 59 stocks that had been kept aside. Nobody has reviewed these tests independently yet.</p>
+      <p>Size is different. Calm days tend to follow calm days, and rough days follow rough ones. So the app can estimate how far the next close will be from the last one, even though it can’t say in which direction. About 79% of closes land inside its 80% range.</p>
+      <p>That’s the volatility idea from 2024. The model behind it is a linear regression, which is where we started.</p>
+      <figure class="full">
+          <a class="in-light" href="StockModel/charts-light.webp"><img src="StockModel/charts-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s chart page for Google: six months of prices, with the expected range for the next close in a panel on the right."></a>
+          <a class="in-dark" href="StockModel/charts-dark.webp"><img src="StockModel/charts-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s chart page for Google: six months of prices, with the expected range for the next close in a panel on the right."></a>
+        <figcaption>Google on December 31, 2026, with the range for the next close on the right.</figcaption>
+      </figure>
+
+      <p>These are all the forecasts in the app, each tested on days it hadn’t seen:</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Forecast</th><th scope="col">Result</th></tr></thead>
         <tbody>
@@ -51,15 +84,13 @@
           <tr><th scope="row">The same range, updated each morning</th><td>14% better than the evening version, on all 20 stocks tested.</td></tr>
           <tr><th scope="row">Warning of a bad market day</th><td>Caught 5 of the 15 worst days, with 4 false alarms.</td></tr>
           <tr><th scope="row">Up or down tomorrow</th><td>About as good as a coin flip.</td></tr>
-          <tr><th scope="row">Beating the market over five days</th><td>Right 53.1% of the time. A one-line rule got 52.4%.</td></tr>
+          <tr><th scope="row">Beating the market over five days</th><td>Right on 53.1% of its calls. A one-line rule got 52.4% on the same days.</td></tr>
         </tbody>
       </table></div>
-      <p>I ran seventeen tests on direction with help from Claude, using prices, interest rates, insider trades, analyst ratings and company financials. Sixteen missed the pass marks set beforehand. The seventeenth passed, then found nothing in its final check. Nobody has reviewed these tests independently yet.</p>
 
-      <h2>Where it started</h2>
-      <p>The first version was a Streamlit dashboard I built with two other people between 2024 and 2025. It used a random forest on indicators like RSI, MACD and Bollinger bands. One early experiment reached an F1 score of 0.76 on up days and 0.69 overall.</p>
-      <figure class="wide"><a href="screenshot1.png"><img src="screenshot1.png" width="3768" height="1663" loading="lazy" alt="The old Streamlit dashboard showing Google’s price history with moving averages."></a></figure>
-      <figure class="wide"><a href="screenshot2.png"><img src="screenshot2.png" width="3718" height="1299" loading="lazy" alt="The old forecast view with a prediction timeline and a confusion matrix."></a><figcaption>The Streamlit version, showing a placeholder run.</figcaption></figure>
+      <h2>What’s next</h2>
+      <p>The app saves every forecast before the outcome is known and never changes it, so its record builds up on its own. There’s also one test waiting, on what the premarket movers do over the following days. Its rules are already written, and it runs once, after March 9, 2027.</p>
+      <p><a href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">The code and all the test results are on GitHub.</a></p>
       <p class="note">This is a research project. It doesn’t give buy or sell advice.</p>
       <p class="more"><a href="projects.html">See the other projects</a></p>
     </article>
