@@ -139,7 +139,6 @@ tfoot th,tfoot td{border-bottom:0;font-weight:600}
 .contact dd{grid-column:2;margin:0 0 .5rem;overflow-wrap:anywhere}
 h1 + .lead{margin-top:1.5rem}
 .more a{display:inline-block;padding-block:.4rem}
-.contact-page{--bg:var(--field);--ink:var(--field-ink);--muted:var(--field-ink);--link:var(--field-ink)}
 
 .site-foot{background:var(--field);color:var(--field-ink)}
 .site-foot .page{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 3rem;padding-block:2.75rem}
@@ -148,8 +147,6 @@ h1 + .lead{margin-top:1.5rem}
 .site-foot .foot-mail{font-size:1.35rem;font-weight:600}
 .site-foot .foot-mail a{margin:0}
 .site-foot :focus-visible{outline-color:currentColor}
-
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 @media (max-width:860px){
   .intro-body,.feature-wide .columns,.feature,.feature-flip,.entry.has-media,.aside{grid-template-columns:1fr;gap:1.75rem}

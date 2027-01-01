@@ -35,9 +35,7 @@ rounded:
 
 ## Overview
 
-**Creative North Star: "Two worlds"**
-
-Shifter, one of the projects here, is a game about moving between a light world and a dark one. The site works the same way, and both palettes come from the work itself.
+A plain, left-aligned technical portfolio. Project images, tables and figures carry the page. Both palettes come from the projects.
 
 - **Light** is the white ground, blue ship path and orange target tracks of the Kessler Game trajectory plot. The plots and the Shifter drawings are already on white, so they sit on the page without frames.
 - **Dark** is Shifter's dark world: near-black, with the yellow of its torch light.
@@ -47,7 +45,7 @@ The first visit follows the visitor's system setting. The header button switches
 ## Colors
 
 - Links use `link`. Nothing else does, apart from focus rings and the button hover.
-- `field` fills whole areas: the footer, the contact page and the visitor's chat messages. Never use it as a small accent.
+- `field` fills whole areas: the footer and the visitor's chat messages. Never use it as a small accent.
 - Plots get the `plot` class, which inverts them in dark mode.
 
 ## Typography
@@ -67,12 +65,20 @@ Left aligned in a 68rem column, with text at 62 characters or less. Projects dif
 
 ## Motion
 
-Switching theme opens the new one from the button as an ellipse, like a portal in the game. That is the only animation. It is skipped for reduced motion, and videos wait for play.
+None, apart from the gameplay recordings. Recordings wait for play when the visitor prefers reduced motion.
 
 ## Writing
 
-First person, plain words, short sentences. Say what the thing is, what Khanh did, and what happened, including what didn't work. Every number needs a source in the repository, the resume or the project's README. Credit the team on team projects.
+Professional and technical. State what the project is, the method, the contribution and the measured result.
+
+- Use the standard term for a method, and name the data or conditions behind each number.
+- Every number needs a source in a repository, the resume or `notes/`. Check behavior against the code, not only against a summary.
+- Credit the team on team projects.
+- Report negative results in the same neutral tone as positive ones.
+- Headings name the topic. Links name the destination.
+
+Avoid: storytelling hooks and closing lines, one-clause sentences for effect, bold lead-ins, rhetorical contrasts ("not X but Y"), contractions outside the home page greeting, adjectives that praise the work, and long dashes.
 
 ## Do not bring back
 
-Cards, pills, tag chips, stat tiles, labels above headings, pointer glow or tilt, a green or navy theme, or a serif display face.
+Cards, pills, tag chips, stat tiles, labels above headings, pointer glow or tilt, animated theme changes, a green or navy theme, or a serif display face.

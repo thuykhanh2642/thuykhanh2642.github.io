@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
-  <meta name="description" content="Khanh Nguyen is a DigiPen computer science graduate in Seattle who works on reinforcement learning, machine learning and games.">
-  <title>Khanh Nguyen, machine learning and software</title>
+  <meta name="description" content="Portfolio of Khanh Nguyen, a DigiPen computer science graduate in Seattle working in machine learning, reinforcement learning and software development.">
+  <title>Khanh Nguyen | Machine Learning and Software</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Khanh Nguyen, machine learning and software">
-  <meta property="og:description" content="Khanh Nguyen is a DigiPen computer science graduate in Seattle who works on reinforcement learning, machine learning and games.">
+  <meta property="og:title" content="Khanh Nguyen | Machine Learning and Software">
+  <meta property="og:description" content="Portfolio of Khanh Nguyen, a DigiPen computer science graduate in Seattle working in machine learning, reinforcement learning and software development.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
   <meta property="og:image:alt" content="The controller playing Kessler Game.">
@@ -38,15 +38,16 @@
 
   <main id="main" class="page">
     <section class="intro">
-      <h1>Hi, I’m Khanh. I train AI to play games, and I helped ship a game on Steam.</h1>
+      <h1>I’m Khanh Nguyen, a computer science graduate focused on machine learning.</h1>
       <div class="intro-body">
         <div>
-          <p>I finished my computer science degree at DigiPen in December 2026, specializing in machine learning. I live in the Seattle area and I’m open to machine learning, AI and software jobs: new-grad, full-time, internship or contract.</p>
-          <p class="intro-links"><a class="button" href="resume.html">Read my resume</a> <a href="mailto:thuykhanh2642@gmail.com">Email me</a></p>
+          <p>I graduated from DigiPen Institute of Technology in December 2026 with a B.S. in Computer Science in Machine Learning. My projects cover reinforcement learning, time-series forecasting, computer vision and game development in Python, C and C++.</p>
+          <p>I am based in the Seattle area and open to full-time, new-grad, internship and contract roles.</p>
+          <p class="intro-links"><a class="button" href="resume.html">Resume</a> <a href="mailto:thuykhanh2642@gmail.com">Email</a></p>
         </div>
         <figure>
-          <a href="xfc.html" aria-label="Read about the Kessler Game controller"><video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" width="960" height="642" autoplay muted loop playsinline aria-label="A small green ship inside a ring of grey asteroids, turning and shooting them one by one."></video></a>
-          <figcaption>Our controller playing Kessler Game. It has to shoot the asteroids without being hit.</figcaption>
+          <a href="xfc.html" aria-label="Kessler Game controller project page"><video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" width="960" height="642" autoplay muted loop playsinline aria-label="Kessler Game: the ship at the center of a ring of asteroids, rotating and firing at them."></video></a>
+          <figcaption>Kessler Game controller trained with PPO, donut ring scenario.</figcaption>
         </figure>
       </div>
     </section>
@@ -55,66 +56,66 @@
       <h2 id="projects" class="home-head">Projects</h2>
 
       <article class="feature">
-        <figure><img class="plot" src="XFC/full/trajectory_crossing_lanes.png" width="1440" height="1080" loading="lazy" alt="Plot of one run: the ship’s path in blue, tangled with the orange tracks of the asteroids it was aiming at."></figure>
+        <figure><img class="plot" src="XFC/full/trajectory_crossing_lanes.png" width="1440" height="1080" loading="lazy" alt="Trajectory plot of one evaluation run: the ship path in blue and the targeted asteroid tracks in orange."></figure>
         <div>
           <h3><a href="xfc.html">Kessler Game controller</a></h3>
-          <p>My team built this for the 2026 Explainable Fuzzy Competition. The ship copies a rule-based expert first, then learns to fly better by playing. Shooting stays with hand-written rules.</p>
-          <p>I did most of the AI work. Cutting the policy from four action heads to two, along with changes to the training loop, roughly halved training time.</p>
+          <p>Hybrid fuzzy logic and reinforcement learning controller, built by my team for the 2026 Explainable Fuzzy Competition. A neuro-fuzzy maneuver policy is pretrained on a rule-based expert and fine-tuned with PPO. A separate rule controls firing.</p>
+          <p>I implemented most of the AI systems. Grouping the action heads and tuning the training loop reduced PPO training time by about 50%.</p>
         </div>
       </article>
 
       <article class="feature-wide">
         <h3><a href="stock.html">StockModel</a></h3>
         <div class="columns">
-          <p>A research app for US stocks that I use on my own computer. Before the market opens it scans about 5,900 stocks for big moves and looks for the news behind them. For the stocks I follow, it estimates where the next close will land.</p>
-          <p>It began in 2024 as a group project to predict whether a price goes up or down. Nothing I’ve tried does that usefully, and the app says so. The range does hold up: about 79% of closes land inside the 80% range.</p>
+          <p>Local research application for US stocks. It scans about 5,900 symbols before the market opens, retrieves news on the largest moves, and forecasts a range for the next close of each tracked stock.</p>
+          <p>In testing, 79% of closes fell inside the 80% range. Seventeen tests of price direction found no usable signal, and the application labels its direction forecast as an experiment.</p>
         </div>
         <figure>
-          <img class="in-light" src="StockModel/charts-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s chart page for Google: six months of prices, with the expected range for the next close in a panel on the right.">
-          <img class="in-dark" src="StockModel/charts-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s chart page for Google: six months of prices, with the expected range for the next close in a panel on the right.">
+          <img class="in-light" src="StockModel/charts-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel.">
+          <img class="in-dark" src="StockModel/charts-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel.">
         </figure>
       </article>
 
       <article class="feature feature-flip">
         <figure>
-          <img class="in-light" src="Shifter/shifter1.jpg" width="1920" height="1080" alt="Shifter's light world: a black ink stick figure runs past a tree towards a portal.">
-          <img class="in-dark" src="Shifter/shifter2.jpg" width="1920" height="1080" alt="Shifter's dark world: the figure climbs stairs in a beam of yellow light from a portal.">
-          <figcaption class="in-light">This is the light world. Switch the site to dark mode to see the other one.</figcaption>
-          <figcaption class="in-dark">This is the dark world. Switch the site to light mode to see the other one.</figcaption>
+          <img class="in-light" src="Shifter/shifter1.jpg" width="1920" height="1080" alt="Shifter, light world: the player character runs past a tree toward a portal.">
+          <img class="in-dark" src="Shifter/shifter2.jpg" width="1920" height="1080" alt="Shifter, dark world: the player character on a staircase lit by a yellow beam from a portal.">
+          <figcaption class="in-light">Light world. The dark theme of this site shows the dark world.</figcaption>
+          <figcaption class="in-dark">Dark world. The light theme of this site shows the light world.</figcaption>
         </figure>
         <div>
           <h3><a href="shifter.html">Shifter</a></h3>
-          <p>A puzzle platformer where portals move you between a light world and a dark one. Five of us made it in our first year at DigiPen, in C and C++, on an engine we wrote ourselves. I did the audio engine, saving, settings and menus.</p>
-          <p class="more"><a href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">It’s free on Steam</a></p>
+          <p>2D puzzle platformer written in C and C++ on a custom engine by a team of five during our first year at DigiPen. I implemented the audio engine, save system, settings and menus.</p>
+          <p class="more"><a href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">Shifter on Steam</a></p>
         </div>
       </article>
 
       <div class="brief-list">
         <article>
           <h3><a href="projects.html#prescreener">Market Prescreener</a></h3>
-          <p>Someone asked me for a tool that shows which stocks are moving before the market opens, and why. Building it sent me back to StockModel, and the two are now connected.</p>
+          <p>Premarket scanner that ranks the largest overnight moves across about 5,900 US stocks and summarizes the related news with a local language model. Now integrated into StockModel.</p>
         </article>
         <article>
-          <h3><a href="projects.html#zerodce">Low-light camera</a></h3>
-          <p>A small network that brightens dark photos and live webcam video. It has 17,080 parameters where the original has 79,416, and it ran at 15 to 20 frames a second on a six-year-old laptop i5.</p>
+          <h3><a href="projects.html#zerodce">Low-light image enhancement</a></h3>
+          <p>Reduced Zero-DCE network with 17,080 parameters, compared with 79,416 in the original. Runs at roughly 15 to 20 FPS on a six-year-old Intel Core i5 laptop CPU.</p>
         </article>
         <article>
           <h3><a href="projects.html#task-parser">Task Parser</a></h3>
-          <p>Type “Email Sarah about the launch plan tomorrow at 3pm” into a Chrome extension and it sets the reminder.</p>
+          <p>Chrome extension and FastAPI service that turn a written task into a structured reminder.</p>
         </article>
       </div>
-      <p class="more"><a href="projects.html">All eight projects</a></p>
+      <p class="more"><a href="projects.html">All projects</a></p>
     </section>
 
     <section class="aside" aria-labelledby="outside">
-      <h2 id="outside" class="home-head">Away from the computer</h2>
-      <p>I was the main builder of an office in my backyard, from the foundation to the drywall. I fix my own car when I can and 3D print the small parts for it. I try to play tennis every week. One of my favorite hikes is Mailbox Peak by the Old Trail, and it’s a hard one.</p>
+      <h2 id="outside" class="home-head">Outside work</h2>
+      <p>I was the main builder of a backyard office, from foundation through drywall and finishing. I also repair my own car when practical, 3D print replacement parts, and try to play tennis weekly. Mount Si and the Old Trail on Mailbox Peak are two of my favorite hikes.</p>
     </section>
   </main>
 
   <footer class="site-foot">
     <div class="page">
-      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p class="foot-mail"><a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
       <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>

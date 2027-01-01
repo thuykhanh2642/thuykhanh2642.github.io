@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
-  <meta name="description" content="A game-playing controller, a stock research app, a premarket screener, a low-light camera model, a Steam game and three more projects by Khanh Nguyen.">
-  <title>Projects by Khanh Nguyen</title>
+  <meta name="description" content="Machine learning, reinforcement learning, computer vision, software and game projects by Khanh Nguyen.">
+  <title>Projects | Khanh Nguyen</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Projects by Khanh Nguyen">
-  <meta property="og:description" content="A game-playing controller, a stock research app, a premarket screener, a low-light camera model, a Steam game and three more projects by Khanh Nguyen.">
+  <meta property="og:title" content="Projects | Khanh Nguyen">
+  <meta property="og:description" content="Machine learning, reinforcement learning, computer vision, software and game projects by Khanh Nguyen.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/projects.html">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
   <meta property="og:image:alt" content="The controller playing Kessler Game.">
@@ -42,92 +42,92 @@
       <article id="xfc" class="entry has-media">
         <div class="entry-text">
           <h2>Kessler Game controller</h2>
-          <p class="when">Sep 2025 to Jul 2026, team project. Python, PyTorch</p>
-          <p>An AI pilot for Kessler Game, an asteroid-shooting simulation, built for the Explainable Fuzzy Competition. It starts as a copy of a rule-based expert and improves with reinforcement learning (PPO).</p>
-          <p>I did most of the AI work. The team also placed 3rd in a pop-up hackathon held alongside the NAFIPS conference in El Paso.</p>
+          <p class="when">Sep 2025 to Jul 2026. Team project. Python, PyTorch</p>
+          <p>Hybrid controller for Kessler Game, the asteroid simulation used in the Explainable Fuzzy Competition (XFC). A Sugeno neuro-fuzzy maneuver policy is pretrained with behavior cloning and DAgger, then fine-tuned with PPO. A separate rule controls firing.</p>
+          <p>I implemented most of the AI systems. The team placed 3rd in a pop-up hackathon held alongside the NAFIPS conference in El Paso.</p>
           <ul class="links">
-            <li><a href="xfc.html">How it works and how it scored</a></li>
-            <li><a href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">Team code on GitHub</a></li>
+            <li><a href="xfc.html">Project details</a></li>
+            <li><a href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">Team repository</a></li>
           </ul>
         </div>
-        <figure><video src="XFC/rl_crossing_lanes.mp4" poster="XFC/rl_crossing_lanes.jpg" autoplay muted loop playsinline aria-label="The ship dodging and shooting asteroids that cross the screen in lanes."></video></figure>
+        <figure><video src="XFC/rl_crossing_lanes.mp4" poster="XFC/rl_crossing_lanes.jpg" autoplay muted loop playsinline aria-label="Kessler Game: the ship avoiding and firing at asteroids in the crossing lanes scenario."></video></figure>
       </article>
       <article id="stock" class="entry has-media">
         <div class="entry-text">
           <h2>StockModel</h2>
-          <p class="when">Started Sep 2024, still going. Python, JavaScript</p>
-          <p>A research app for US stocks that runs on my own computer. It scans about 5,900 stocks before the market opens, follows what the biggest movers do next, and estimates the range of the next close.</p>
-          <p>It began in 2024 as a three-person project for guessing up or down. That part still performs like a coin flip, and the app labels it an experiment.</p>
+          <p class="when">Sep 2024 to present. Python, JavaScript</p>
+          <p>Local research application for US stocks, with daily charts, a premarket scan of about 5,900 symbols, outcome tracking for the largest premarket moves, and a range forecast for the next close.</p>
+          <p>The project began as a three-person study of direction prediction. Next-day direction remains close to chance and is labeled as an experiment in the application.</p>
           <ul class="links">
-            <li><a href="stock.html">The whole story, from 2024 to now</a></li>
-            <li><a href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
+            <li><a href="stock.html">Project details</a></li>
+            <li><a href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">Repository</a></li>
           </ul>
         </div>
         <figure>
-          <img class="in-light" src="StockModel/charts-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s chart page for Google: six months of prices, with the expected range for the next close in a panel on the right.">
-          <img class="in-dark" src="StockModel/charts-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel’s chart page for Google: six months of prices, with the expected range for the next close in a panel on the right.">
+          <img class="in-light" src="StockModel/charts-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel.">
+          <img class="in-dark" src="StockModel/charts-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel.">
         </figure>
       </article>
       <article id="prescreener" class="entry has-media">
         <div class="entry-text">
           <h2>Market Prescreener</h2>
-          <p class="when">Dec 2026, solo. Python, Streamlit</p>
-          <p>Someone asked me for a tool that shows which stocks are moving before the market opens, and why. It checks about 5,900 US stocks, ranks the biggest moves, and has a language model on my own PC write up the news behind each one, with links to its sources. When it finds no reason, it says so.</p>
-          <p>It can run on a home server and be read from a phone. Building it is what sent me back to StockModel, where it’s now the Movers page.</p>
+          <p class="when">Dec 2026. Solo project. Python, Streamlit</p>
+          <p>Premarket scanner for US stocks, built on request. It checks about 5,900 symbols, ranks the 20 largest price gaps, and uses a local language model to summarize related news with links to the sources. Moves without a supporting source are marked “No verified catalyst found”.</p>
+          <p>It runs as a Windows application or in Docker on a home server, and is integrated into StockModel as the Movers page.</p>
           <ul class="links">
-            <li><a href="stock.html#prescreener">How the two came together</a></li>
-            <li><a href="https://github.com/thuykhanh2642/Market-Prescreener" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
+            <li><a href="stock.html#prescreener">Integration with StockModel</a></li>
+            <li><a href="https://github.com/thuykhanh2642/Market-Prescreener" target="_blank" rel="noopener noreferrer">Repository</a></li>
           </ul>
         </div>
-        <figure><img src="StockModel/prescreener.webp" width="1600" height="957" loading="lazy" alt="Market Prescreener’s dark dashboard: a ranked list of movers, with a write-up of the selected stock beside it."></figure>
+        <figure><img src="StockModel/prescreener.webp" width="1600" height="957" loading="lazy" alt="Market Prescreener dashboard: a ranked table of premarket moves and the research summary for the selected stock."></figure>
       </article>
       <article id="shifter" class="entry has-media">
         <div class="entry-text">
           <h2>Shifter</h2>
-          <p class="when">Feb to Aug 2024, team of five. C, C++</p>
-          <p>A 2D puzzle platformer about moving between a light world and a dark one through portals. We wrote the engine too. I was responsible for audio, and also did saving, settings, menus and the in-game UI.</p>
+          <p class="when">Feb to Aug 2024. Team of five. C, C++</p>
+          <p>2D puzzle platformer in which portals connect a light world and a dark world. The team also wrote the engine. I was responsible for the audio subsystem and implemented saving, settings, menus, graphics options and the in-game UI.</p>
           <ul class="links">
-            <li><a href="shifter.html">Trailer and screenshots</a></li>
-            <li><a href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">Free on Steam</a></li>
+            <li><a href="shifter.html">Project details</a></li>
+            <li><a href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">Steam page</a></li>
           </ul>
         </div>
         <figure>
-          <img class="in-light" src="Shifter/shifter1.jpg" width="1920" height="1080" alt="Shifter's light world: a black ink stick figure runs past a tree towards a portal.">
-          <img class="in-dark" src="Shifter/shifter2.jpg" width="1920" height="1080" alt="Shifter's dark world: the figure climbs stairs in a beam of yellow light from a portal.">
+          <img class="in-light" src="Shifter/shifter1.jpg" width="1920" height="1080" alt="Shifter, light world: the player character runs past a tree toward a portal.">
+          <img class="in-dark" src="Shifter/shifter2.jpg" width="1920" height="1080" alt="Shifter, dark world: the player character on a staircase lit by a yellow beam from a portal.">
         </figure>
       </article>
       <article id="zerodce" class="entry">
         <div class="entry-text">
-          <h2>Low-light camera</h2>
-          <p class="when">Nov to Dec 2025, team of four. Python, PyTorch</p>
-          <p>A cut-down version of Zero-DCE, a network that brightens dark images without needing a bright copy to learn from. Ours has 17,080 parameters; the original has 79,416.</p>
-          <p>I trained it on the LOL dataset. It handles photos and live webcam video, at roughly 15 to 20 frames a second on a six-year-old laptop i5. The code isn’t public.</p>
+          <h2>Low-light image enhancement</h2>
+          <p class="when">Nov to Dec 2025. Team of four. Python, PyTorch</p>
+          <p>Reduced version of Zero-DCE, a network that brightens dark images without paired training data. It has 17,080 parameters, compared with 79,416 in the original DCE-Net.</p>
+          <p>I trained the model on the LOL dataset with exposure control, color constancy, illumination smoothness and spatial consistency losses. It processes images and live webcam video at roughly 15 to 20 FPS on a six-year-old Intel Core i5 laptop CPU. The code is not publicly available.</p>
         </div>
       </article>
       <article id="task-parser" class="entry">
         <div class="entry-text">
           <h2>Task Parser</h2>
-          <p class="when">Mar to Apr 2026, team of two. Python, JavaScript</p>
-          <p>A Chrome extension that reads a sentence, pulls out the task, date, time, people and place, and sets a browser reminder. The parsing happens in a small FastAPI service on your own machine. We built it for a class on natural language processing.</p>
+          <p class="when">Mar to Apr 2026. Team of two. Python, JavaScript</p>
+          <p>Chrome extension (Manifest V3) and local FastAPI service for a natural language processing course. The service extracts the task, date, time, people and location from a sentence, and the extension schedules a browser reminder from the result.</p>
           <ul class="links">
-            <li><a href="https://github.com/thuykhanh2642/Task-Parser-Assistant" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
+            <li><a href="https://github.com/thuykhanh2642/Task-Parser-Assistant" target="_blank" rel="noopener noreferrer">Repository</a></li>
           </ul>
         </div>
       </article>
       <article id="sky-slinger" class="entry">
         <div class="entry-text">
           <h2>Sky Slinger</h2>
-          <p class="when">Aug 2023 to Jan 2024, team of three. C</p>
-          <p>A 2D platformer with a grappling hook. The hook started as a teammate’s prototype; I helped fit it into the game and spent a lot of time on the bugs between it, movement and collision. I also did the controls, animation, menus and HUD.</p>
+          <p class="when">Aug 2023 to Jan 2024. Team of three. C</p>
+          <p>2D platformer with grappling-hook movement, written in C with CProcessing. I implemented player controls, animation, menus, level selection and the HUD, and integrated and tuned the grappling mechanic from a teammate’s prototype. Much of the work was debugging the interaction between movement, collision and level geometry.</p>
         </div>
       </article>
       <article id="caro" class="entry">
         <div class="entry-text">
-          <h2>Caro, five in a row</h2>
-          <p class="when">Started 2019, solo. Java, then Python</p>
-          <p>My first program. It was tic-tac-toe in Java, from a tutorial, until I gave it a minimax opponent, which is what got me interested in game AI. In 2023 I ported it to Python, moved it towards five in a row and added a Q-learning player, which has had very little training.</p>
+          <h2>Caro (five in a row)</h2>
+          <p class="when">2019, revised 2023. Solo project. Java, Python</p>
+          <p>My first program, started in 2019 as tic-tac-toe in Java and later extended with a minimax opponent. In 2023 I ported it to Python, expanded it toward five in a row, and added a Q-learning agent that trains through self-play. The agent has had only minimal training.</p>
           <ul class="links">
-            <li><a href="https://github.com/thuykhanh2642/Caro-Five-in-a-roll" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
+            <li><a href="https://github.com/thuykhanh2642/Caro-Five-in-a-roll" target="_blank" rel="noopener noreferrer">Repository</a></li>
           </ul>
         </div>
       </article>
@@ -136,7 +136,7 @@
 
   <footer class="site-foot">
     <div class="page">
-      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p class="foot-mail"><a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
       <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>

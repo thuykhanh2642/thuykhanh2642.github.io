@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T00:00:00Z",
+  "generatedAt": "2027-01-01T00:00:00Z",
   "title": "Design System: Khanh Nguyen Portfolio",
   "extensions": {
     "colorMeta": {
@@ -81,13 +81,7 @@
       }
     },
     "shadows": [],
-    "motion": [
-      {
-        "name": "portal",
-        "value": "650ms cubic-bezier(.3, 0, .2, 1)",
-        "purpose": "Opens the new theme from the theme button as an ellipse."
-      }
-    ],
+    "motion": [],
     "breakpoints": [
       {
         "name": "tablet",
@@ -100,13 +94,13 @@
     ]
   },
   "narrative": {
-    "northStar": "Two worlds",
+    "northStar": "Plain technical portfolio",
     "overview": "A plain, left-aligned portfolio whose light and dark themes come from the Kessler Game plots and from Shifter.",
     "keyCharacteristics": [
       "Project images sit on the page without frames",
       "One typeface",
-      "Plain first-person writing with sourced numbers",
-      "Theme switch opens like a portal"
+      "Professional, technical writing with sourced numbers",
+      "No decorative motion"
     ]
   }
 }
