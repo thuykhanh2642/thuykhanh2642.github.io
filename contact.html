@@ -3,82 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2306101d%27/%3E%3Cpath d=%27M5 5h9v9H5z%27 fill=%27%235eb8f7%27/%3E%3Cpath d=%27M14 14h5v5h-5z%27 fill=%27%23f4dc80%27/%3E%3C/svg%3E">
-  <meta name="description" content="Contact page for Khanh Nguyen with email, GitHub, LinkedIn, and portfolio links.">
-  <title>Contact | Khanh Nguyen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
+  <meta name="description" content="Email, GitHub and LinkedIn for Khanh Nguyen, based in the Seattle area.">
+  <title>Contact Khanh Nguyen</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/contact.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Contact | Khanh Nguyen">
-  <meta property="og:description" content="Contact page for Khanh Nguyen with email, GitHub, LinkedIn, and portfolio links.">
+  <meta property="og:title" content="Contact Khanh Nguyen">
+  <meta property="og:description" content="Email, GitHub and LinkedIn for Khanh Nguyen, based in the Seattle area.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/contact.html">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
-  <meta property="og:image:alt" content="Gameplay from the Kessler Game environment showing the XFC controller.">
+  <meta property="og:image:alt" content="The controller playing Kessler Game.">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
 </head>
-<body>
-  <nav class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">Khanh Nguyen</a>
-      <div class="nav">
-        <a href="index.html">Home</a>
+<body class="contact-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="page">
+      <a class="name" href="index.html">Khanh Nguyen</a>
+      <nav aria-label="Main">
         <a href="projects.html">Projects</a>
-        <a href="xfc.html">XFC Case Study</a>
         <a href="resume.html">Resume</a>
-        <a class="active" href="contact.html">Contact</a>
-        <a class="nav-ask" href="ask.html">Ask me <span>Prototype</span></a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="ask.html">Chatbot</a>
+      </nav>
+      <button class="theme-toggle" type="button">Dark mode</button>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap page">
-    <section class="page-hero reveal">
-      <div class="card page-hero-card">
-        <h1>Get in touch.</h1>
-        <p class="lead">You can reach me by email or find my work through the links below.</p>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <article class="contact-card contact-details">
-        <div>
-          <p class="contact-location">Based in Seattle, WA</p>
-        </div>
-        <div class="contact-methods">
-          <div class="contact-method">
-            <strong>Email</strong>
-            <a class="contact-link" href="mailto:kyle.nguyen@digipen.edu">kyle.nguyen@digipen.edu</a>
-            <a class="contact-link" href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a>
-          </div>
-          <div class="contact-method">
-            <strong>GitHub</strong>
-            <a class="contact-link" href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">github.com/thuykhanh2642</a>
-          </div>
-          <div class="contact-method">
-            <strong>LinkedIn</strong>
-            <a class="contact-link" href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">linkedin.com/in/khanh-n-468631223</a>
-          </div>
-          <div class="contact-method">
-            <strong>Portfolio</strong>
-            <a class="contact-link" href="https://thuykhanh2642.github.io" target="_blank" rel="noopener noreferrer">thuykhanh2642.github.io</a>
-          </div>
-        </div>
-      </article>
-    </section>
+  <main id="main" class="page">
+    <h1>Contact</h1>
+    <p class="lead">Email is the best way to reach me. I’m in the Seattle area.</p>
+    <dl class="contact">
+      <dt>Email</dt>
+      <dd><a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></dd>
+      <dd><a href="mailto:kyle.nguyen@digipen.edu">kyle.nguyen@digipen.edu</a></dd>
+      <dt>GitHub</dt>
+      <dd><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">github.com/thuykhanh2642</a></dd>
+      <dt>LinkedIn</dt>
+      <dd><a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">linkedin.com/in/khanh-n-468631223</a></dd>
+    </dl>
   </main>
-
-  <footer>
-    <div class="wrap foot">
-      <span>Khanh Nguyen</span>
-      <span id="year">2026</span>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
 </body>

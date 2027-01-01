@@ -1,77 +1,112 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-01T00:00:00Z",
+  "generatedAt": "2026-12-31T00:00:00Z",
   "title": "Design System: Khanh Nguyen Portfolio",
   "extensions": {
     "colorMeta": {
-      "night": {
+      "bg": {
         "role": "neutral",
-        "displayName": "Quiet Night",
-        "canonical": "#10161f",
-        "tonalRamp": ["#10161f", "#151d28", "#1b2633", "#2b394a", "#586574", "#aab5c3", "#dce2e8", "#eef2f6"]
+        "displayName": "White ground",
+        "canonical": "#ffffff"
       },
-      "blue": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14161a"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "canonical": "#555b66"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Table line",
+        "canonical": "#d3d7de"
+      },
+      "link": {
         "role": "primary",
-        "displayName": "Work Blue",
-        "canonical": "#2f63c6",
-        "tonalRamp": ["#102a5f", "#234e9c", "#2f63c6", "#5f89dc", "#91afea", "#c3d3f3", "#e3ebfa", "#f6f8ff"]
+        "displayName": "Ship path blue",
+        "canonical": "#1d45c4"
+      },
+      "field": {
+        "role": "secondary",
+        "displayName": "Target track orange",
+        "canonical": "#f5ae87"
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Dark world",
+        "canonical": "#0c0c0b"
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark world text",
+        "canonical": "#e9e7df"
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark world muted",
+        "canonical": "#a8a599"
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark world line",
+        "canonical": "#3a3932"
+      },
+      "dark-link": {
+        "role": "primary",
+        "displayName": "Torch yellow",
+        "canonical": "#e6c65c"
+      },
+      "dark-field": {
+        "role": "secondary",
+        "displayName": "Torch shadow",
+        "canonical": "#322c12"
+      },
+      "dark-field-ink": {
+        "role": "neutral",
+        "displayName": "Torch text",
+        "canonical": "#f3e7bf"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Homepage and major section headlines."
+        "purpose": "Page titles."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Navigation, descriptions, and technical context."
+        "purpose": "Everything else."
       }
     },
-    "shadows": [
-      {
-        "name": "artifact-lift",
-        "value": "0 18px 48px rgba(0,0,0,.22)",
-        "purpose": "A restrained lift for primary project media."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
-        "name": "artifact-follow",
-        "value": "5px pointer-linked transform with a subtle background wash",
-        "purpose": "Keeps the XFC capture responsive on desktop without obscuring content."
+        "name": "portal",
+        "value": "650ms cubic-bezier(.3, 0, .2, 1)",
+        "purpose": "Opens the new theme from the theme button as an ellipse."
       }
     ],
     "breakpoints": [
       {
         "name": "tablet",
-        "value": "980px"
+        "value": "860px"
       },
       {
         "name": "mobile",
-        "value": "720px"
+        "value": "620px"
       }
     ]
   },
   "narrative": {
-    "northStar": "Quiet Project Canvas",
-    "overview": "A dark editorial portfolio with an optional light theme, real project media, clear navigation, and a restrained blue accent.",
+    "northStar": "Two worlds",
+    "overview": "A plain, left-aligned portfolio whose light and dark themes come from the Kessler Game plots and from Shifter.",
     "keyCharacteristics": [
-      "Real project artifacts lead the page",
-      "Readable, comfortably sized navigation",
-      "Editorial rows rather than card grids",
-      "One optional, accessible pointer interaction"
-    ],
-    "dos": [
-      "Use real screenshots and gameplay to support technical claims.",
-      "Keep copy grounded and directly tied to the work.",
-      "Use blue for actions, technical metadata, and active navigation.",
-      "Honor reduced-motion and touch-device fallbacks."
-    ],
-    "donts": [
-      "Do not use dark neon grids, glassy dashboard cards, or technical-grid decoration.",
-      "Do not use fake chat interfaces, mascots, or stock AI imagery.",
-      "Do not compress navigation or hero type below a comfortable reading scale.",
-      "Do not add decorative motion without a clear purpose."
+      "Project images sit on the page without frames",
+      "One typeface",
+      "Plain first-person writing with sourced numbers",
+      "Theme switch opens like a portal"
     ]
   }
 }

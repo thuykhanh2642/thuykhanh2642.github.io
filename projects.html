@@ -3,223 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2306101d%27/%3E%3Cpath d=%27M5 5h9v9H5z%27 fill=%27%235eb8f7%27/%3E%3Cpath d=%27M14 14h5v5h-5z%27 fill=%27%23f4dc80%27/%3E%3C/svg%3E">
-  <meta name="description" content="Selected machine learning, game, and software projects by Khanh Nguyen.">
-  <title>Projects | Khanh Nguyen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
+  <meta name="description" content="A game-playing controller, a stock research app, a low-light camera model, a Steam game and three more projects by Khanh Nguyen.">
+  <title>Projects by Khanh Nguyen</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Projects | Khanh Nguyen">
-  <meta property="og:description" content="Selected machine learning, game, and software projects by Khanh Nguyen.">
+  <meta property="og:title" content="Projects by Khanh Nguyen">
+  <meta property="og:description" content="A game-playing controller, a stock research app, a low-light camera model, a Steam game and three more projects by Khanh Nguyen.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/projects.html">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
-  <meta property="og:image:alt" content="Gameplay from the Kessler Game environment showing the XFC controller.">
+  <meta property="og:image:alt" content="The controller playing Kessler Game.">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <nav class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">Khanh Nguyen</a>
-      <div class="nav">
-        <a href="index.html">Home</a>
-        <a class="active" href="projects.html">Projects</a>
-        <a href="xfc.html">XFC Case Study</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="page">
+      <a class="name" href="index.html">Khanh Nguyen</a>
+      <nav aria-label="Main">
+        <a href="projects.html" aria-current="page">Projects</a>
         <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-ask" href="ask.html">Ask me <span>Prototype</span></a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+        <a href="ask.html">Chatbot</a>
+      </nav>
+      <button class="theme-toggle" type="button">Dark mode</button>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap page">
-    <section class="page-hero reveal">
-      <div class="card page-hero-card">
-        <div class="kicker">Projects</div>
-        <h1>Machine learning, RL, and games.</h1>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Core Projects</div>
-          <h2>Featured projects.</h2>
+  <main id="main" class="page">
+    <h1>Projects</h1>
+    <div class="entries">
+      <article id="xfc" class="entry has-media">
+        <div class="entry-text">
+          <h2>Kessler Game controller</h2>
+          <p class="when">Sep 2025 to Jul 2026, team project. Python, PyTorch</p>
+          <p>An AI pilot for Kessler Game, an asteroid-shooting simulation, built for the Explainable Fuzzy Competition. It starts as a copy of a rule-based expert and improves with reinforcement learning (PPO).</p>
+          <p>I did most of the AI work. The team also placed 3rd in a pop-up hackathon held alongside the NAFIPS conference in El Paso.</p>
+          <ul class="links">
+            <li><a href="xfc.html">How it works and how it scored</a></li>
+            <li><a href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">Team code on GitHub</a></li>
+          </ul>
         </div>
-      </div>
-      <div class="projects-grid">
-        <article class="card project-card">
-          <span class="date-pill">Sep 2025 - Jul 2026</span>
-          <h3>RL Controller (XFC Competition)</h3>
-          <p class="muted">RL controller for the Kessler Game simulation environment, built with fuzzy logic and PPO.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">Python</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">Reinforcement Learning</span>
-            <span class="tag">Fuzzy Logic</span>
-          </div>
-          <ul>
-            <li>Used staged training across foundation, motion, pressure, and full scenario groups.</li>
-            <li>Reduced PPO training time by 50% with GAE, KL early stopping, and tuned mini-batch updates.</li>
-            <li>Improved generalization with context inputs and threat prioritization features.</li>
-            <li>Placed 3rd with the team in a pop-up hackathon held alongside the NAFIPS Conference in El Paso.</li>
+        <figure><video src="XFC/rl_crossing_lanes.mp4" poster="XFC/rl_crossing_lanes.jpg" autoplay muted loop playsinline aria-label="The ship dodging and shooting asteroids that cross the screen in lanes."></video></figure>
+      </article>
+      <article id="stock" class="entry">
+        <div class="entry-text">
+          <h2>StockModel</h2>
+          <p class="when">Started Sep 2024, still going. Python</p>
+          <p>A stock research app that runs on my own computer. It charts prices, scans about 5,900 stocks before the market opens, and estimates the range of the next close.</p>
+          <p>It began as a three-person Streamlit app for guessing up or down. That part still performs like a coin flip, and the app labels it an experiment.</p>
+          <ul class="links">
+            <li><a href="stock.html">What worked and what didn’t</a></li>
+            <li><a href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
           </ul>
-          <div class="actions">
-            <a class="btn primary" href="xfc.html">Read Case Study</a>
-            <a class="btn secondary" href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">Team GitHub</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <span class="date-pill">Sep 2024 - Sep 2025</span>
-          <h3>Stock Prediction Model</h3>
-          <p class="muted">Streamlit application for stock-trend prediction, training, and visualization with time-series validation.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">Python</span>
-            <span class="tag">Scikit-Learn</span>
-            <span class="tag">Streamlit</span>
-            <span class="tag">yFinance</span>
-          </div>
-          <ul>
-            <li>Built a feature pipeline with RSI, MACD, Bollinger bands, moving averages, and lag features.</li>
-            <li>Used TimeSeriesSplit, RandomizedSearchCV, and GridSearchCV for validation and tuning without shuffling the data.</li>
-            <li>Achieved an F1-score of 0.76 for predicting price increases and 0.69 weighted F1 overall.</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="stock.html">View Preview</a>
-            <a class="btn secondary" href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <span class="date-pill">Mar 2026 - Apr 2026</span>
-          <h3>Task Parser Assistant</h3>
-          <p class="muted">Natural-language task parser with a FastAPI backend and Chrome extension reminder workflow.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">Python</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">Chrome Extension</span>
-          </div>
-          <ul>
-            <li>Parsed task text into structured fields including command, date, time, people, and location.</li>
-            <li>Built a FastAPI service with <code>/parse</code> and <code>/health</code> endpoints for local integration.</li>
-            <li>Added a Manifest V3 extension that schedules browser-local reminders with <code>chrome.alarms</code> and notifications.</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/thuykhanh2642/Task-Parser-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article id="zerodce" class="card project-card">
-          <span class="date-pill">Nov 2025 - Dec 2025</span>
-          <h3>ZeroDCE Low-Light Enhancement</h3>
-          <p class="muted">Low-light image enhancement project centered on Zero-Reference Deep Curve Estimation.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">Python</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">Computer Vision</span>
-          </div>
-          <ul>
-            <li>Implemented a reduced 8-stage ZeroDCE model with 17,080 parameters, versus 79,416 in the original DCE-Net.</li>
-            <li>Trained the model with exposure control, color constancy, illumination smoothness, and spatial consistency losses.</li>
-            <li>Added image inference and real-time webcam enhancement for side-by-side comparison.</li>
-          </ul>
-        </article>
-
-        <article class="card project-card">
-          <span class="date-pill">Feb 2024 - Aug 2024</span>
-          <h3>Shifter</h3>
-          <p class="muted">Published 2D puzzle platformer built around portals, light-and-dark world shifting, and atmospheric exploration.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">C</span>
-            <span class="tag">C++</span>
-            <span class="tag">Steam</span>
-          </div>
-          <ul>
-            <li>Designed and implemented audio, settings, and progress-saving systems.</li>
-            <li>Built usable menus and gameplay UI for smoother player interaction.</li>
-            <li>Improved performance through configurable graphics settings and targeted fixes.</li>
-          </ul>
-          <div class="actions">
-            <a class="btn secondary" href="shifter.html">View Preview</a>
-            <a class="btn primary" href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">View on Steam</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Experiments & Interests</div>
-          <h2>Experiments and supporting work.</h2>
         </div>
-        <p>Smaller experiments and hands-on technical interests.</p>
-      </div>
-      <div class="grid-2">
-        <article class="card project-card">
-          <span class="date-pill">Experiment</span>
-          <h3>Caro: Five in a Row</h3>
-          <p class="muted">Early game AI project with a Q-learning opponent and a simple playable interface.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">Python</span>
-            <span class="tag">Q-Learning</span>
-            <span class="tag">Game AI</span>
-          </div>
-          <ul>
-            <li>Implemented a Q-learning agent for move selection.</li>
-            <li>Built a playable GUI for human-versus-agent testing.</li>
-            <li>Used it to prototype RL behavior in a small board-game setting.</li>
+      </article>
+      <article id="shifter" class="entry has-media">
+        <div class="entry-text">
+          <h2>Shifter</h2>
+          <p class="when">Feb to Aug 2024, team of five. C, C++</p>
+          <p>A 2D puzzle platformer about moving between a light world and a dark one through portals. We wrote the engine too. I was responsible for audio, and also did saving, settings, menus and the in-game UI.</p>
+          <ul class="links">
+            <li><a href="shifter.html">Trailer and screenshots</a></li>
+            <li><a href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">Free on Steam</a></li>
           </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/thuykhanh2642/Caro-Five-in-a-roll" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <span class="date-pill">Aug 2023 - Jan 2024</span>
-          <h3>Sky Slinger</h3>
-          <p class="muted">2D platformer team project built around a grappling traversal mechanic.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">C</span>
-            <span class="tag">C++</span>
-            <span class="tag">Gameplay Systems</span>
-          </div>
-          <ul>
-            <li>Implemented player controls, level interactions, and animation systems.</li>
-            <li>Designed menus, level selection, and in-game HUD to support gameplay readability.</li>
-            <li>Resolved bugs and tuned mechanics for smoother traversal and pacing.</li>
+        </div>
+        <figure>
+          <img class="in-light" src="Shifter/shifter1.jpg" width="1920" height="1080" alt="Shifter's light world: a black ink stick figure runs past a tree towards a portal.">
+          <img class="in-dark" src="Shifter/shifter2.jpg" width="1920" height="1080" alt="Shifter's dark world: the figure climbs stairs in a beam of yellow light from a portal.">
+        </figure>
+      </article>
+      <article id="zerodce" class="entry">
+        <div class="entry-text">
+          <h2>Low-light camera</h2>
+          <p class="when">Nov to Dec 2025, team of four. Python, PyTorch</p>
+          <p>A cut-down version of Zero-DCE, a network that brightens dark images without needing a bright copy to learn from. Ours has 17,080 parameters; the original has 79,416.</p>
+          <p>I trained it on the LOL dataset. It handles photos and live webcam video, at roughly 15 to 20 frames a second on a six-year-old laptop i5. The code isn’t public.</p>
+        </div>
+      </article>
+      <article id="task-parser" class="entry">
+        <div class="entry-text">
+          <h2>Task Parser</h2>
+          <p class="when">Mar to Apr 2026, team of two. Python, JavaScript</p>
+          <p>A Chrome extension that reads a sentence, pulls out the task, date, time, people and place, and sets a browser reminder. The parsing happens in a small FastAPI service on your own machine. We built it for a class on natural language processing.</p>
+          <ul class="links">
+            <li><a href="https://github.com/thuykhanh2642/Task-Parser-Assistant" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
           </ul>
-        </article>
-
-        <article class="card project-card">
-          <span class="date-pill">Beyond Coding</span>
-          <h3>Hands-on Engineering Interests</h3>
-          <p class="muted">Outside of code, I like making things, taking them apart, and figuring out how to get them working again.</p>
-          <div class="tags" style="margin:18px 0;">
-            <span class="tag">3D Printing</span>
-            <span class="tag">DIY Repair</span>
-            <span class="tag">Problem Solving</span>
-          </div>
-          <ul>
-            <li>Use FDM and SLA printing for practical prototyping and iteration.</li>
-            <li>Spend time fixing and tinkering with things just because I like understanding how they work.</li>
+        </div>
+      </article>
+      <article id="sky-slinger" class="entry">
+        <div class="entry-text">
+          <h2>Sky Slinger</h2>
+          <p class="when">Aug 2023 to Jan 2024, team of three. C</p>
+          <p>A 2D platformer with a grappling hook. The hook started as a teammate’s prototype; I helped fit it into the game and spent a lot of time on the bugs between it, movement and collision. I also did the controls, animation, menus and HUD.</p>
+        </div>
+      </article>
+      <article id="caro" class="entry">
+        <div class="entry-text">
+          <h2>Caro, five in a row</h2>
+          <p class="when">Started 2019, solo. Java, then Python</p>
+          <p>My first program. It was tic-tac-toe in Java, from a tutorial, until I gave it a minimax opponent, which is what got me interested in game AI. In 2023 I ported it to Python, moved it towards five in a row and added a Q-learning player, which has had very little training.</p>
+          <ul class="links">
+            <li><a href="https://github.com/thuykhanh2642/Caro-Five-in-a-roll" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
           </ul>
-        </article>
-      </div>
-    </section>
-
+        </div>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>Khanh Nguyen</span>
-      <span id="year">2026</span>
+  <footer class="site-foot">
+    <div class="page">
+      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>
 

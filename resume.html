@@ -3,72 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2306101d%27/%3E%3Cpath d=%27M5 5h9v9H5z%27 fill=%27%235eb8f7%27/%3E%3Cpath d=%27M14 14h5v5h-5z%27 fill=%27%23f4dc80%27/%3E%3C/svg%3E">
-  <meta name="description" content="Resume page for Khanh Nguyen with preview and PDF download.">
-  <title>Resume | Khanh Nguyen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
+  <meta name="description" content="Resume of Khanh Nguyen: computer science graduate from DigiPen, with machine learning and game projects.">
+  <title>Khanh Nguyen’s resume</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/resume.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Resume | Khanh Nguyen">
-  <meta property="og:description" content="Resume page for Khanh Nguyen with preview and PDF download.">
+  <meta property="og:title" content="Khanh Nguyen’s resume">
+  <meta property="og:description" content="Resume of Khanh Nguyen: computer science graduate from DigiPen, with machine learning and game projects.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/resume.html">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
-  <meta property="og:image:alt" content="Gameplay from the Kessler Game environment showing the XFC controller.">
+  <meta property="og:image:alt" content="The controller playing Kessler Game.">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <nav class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">Khanh Nguyen</a>
-      <div class="nav">
-        <a href="index.html">Home</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="page">
+      <a class="name" href="index.html">Khanh Nguyen</a>
+      <nav aria-label="Main">
         <a href="projects.html">Projects</a>
-        <a href="xfc.html">XFC Case Study</a>
-        <a class="active" href="resume.html">Resume</a>
+        <a href="resume.html" aria-current="page">Resume</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-ask" href="ask.html">Ask me <span>Prototype</span></a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+        <a href="ask.html">Chatbot</a>
+      </nav>
+      <button class="theme-toggle" type="button">Dark mode</button>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap page">
-    <section class="page-hero reveal">
-      <div class="card page-hero-card">
-        <div class="kicker">Resume</div>
-        <h1>Resume.</h1>
-        <div class="btn-row">
-          <a class="btn primary" href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">View PDF</a>
-          <a class="btn secondary" href="KhanhNguyen_Resume.pdf" download>Download PDF</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Preview</div>
-          <h2>Preview.</h2>
-        </div>
-      </div>
-      <div class="resume-card mobile-only mobile-resume-note">
-        <p class="muted">Open the PDF above for the full resume.</p>
-      </div>
-      <div class="resume-card resume-frame">
-        <iframe src="KhanhNguyen_Resume.pdf" title="Khanh Nguyen Resume"></iframe>
-      </div>
-    </section>
+  <main id="main" class="page">
+    <h1>Resume</h1>
+    <p class="intro-links"><a class="button" href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Open the PDF</a> <a href="KhanhNguyen_Resume.pdf" download>Download it</a></p>
+    <div class="resume-short">
+      <section>
+        <h2>Education</h2>
+        <p><strong>DigiPen Institute of Technology</strong><br>B.S. in Computer Science in Machine Learning<br>2023 to 2026, Merit Scholarship</p>
+        <p><strong>Bellevue College</strong><br>Associate in Science<br>2019 to 2022</p>
+      </section>
+      <section>
+        <h2>What I work with</h2>
+        <p>Mostly Python and PyTorch, with NumPy, pandas and scikit-learn. C and C++ for games. I’ve also used Java, SQL, HTML and CSS.</p>
+        <p>Git, Linux and WSL, Conda, JupyterLab, Visual Studio, VS Code, Unity.</p>
+      </section>
+    </div>
+    <iframe class="pdf" src="KhanhNguyen_Resume.pdf" title="Khanh Nguyen’s resume, PDF"></iframe>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>Khanh Nguyen</span>
-      <span id="year">2026</span>
+  <footer class="site-foot">
+    <div class="page">
+      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>
 

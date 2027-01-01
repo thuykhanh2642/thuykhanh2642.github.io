@@ -136,7 +136,7 @@ function addMessage(role, content) {
 
   message.className = "ask-message";
   message.dataset.role = role;
-  label.textContent = role === "user" ? "You" : role === "error" ? "Unavailable" : "Portfolio guide";
+  label.textContent = role === "user" ? "You" : role === "error" ? "No answer" : "Chatbot";
   if (role !== "assistant") {
     body.textContent = content;
   }
@@ -149,20 +149,13 @@ function addMessage(role, content) {
 function addLoadingMessage() {
   const message = document.createElement("article");
   const label = document.createElement("span");
-  const indicator = document.createElement("div");
+  const indicator = document.createElement("p");
 
   message.className = "ask-message";
   message.dataset.role = "assistant";
-  label.textContent = "Portfolio guide";
-  indicator.className = "ask-typing";
+  label.textContent = "Chatbot";
   indicator.setAttribute("role", "status");
-  indicator.setAttribute("aria-label", "Generating a response");
-
-  for (let index = 0; index < 3; index += 1) {
-    const dot = document.createElement("span");
-    dot.setAttribute("aria-hidden", "true");
-    indicator.append(dot);
-  }
+  indicator.textContent = "Writing a reply…";
 
   message.append(label, indicator);
   chatLog.append(message);

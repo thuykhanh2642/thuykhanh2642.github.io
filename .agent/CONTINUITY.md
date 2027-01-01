@@ -6,10 +6,10 @@ tags: []
 
 # Portfolio Continuity
 
-- The portfolio defaults to dark mode; the header toggle persists a visitor's light-mode preference in local storage.
-- The visual direction is "Field Notes": forest-ink surfaces, warm paper text, moss actions, and a small ember tint only in the home hero.
-- Typography uses DM Serif Display for display headings and DM Sans for navigation, body copy, and technical detail.
-- Fine-pointer users receive one subtle moss cursor wash across the site. The homepage XFC capture additionally tilts and receives a soft glint; touch and reduced-motion users receive static visuals.
+- The first visit follows the system light or dark setting; the header button switches and the choice is kept in local storage. `theme.js` sets it in the head before the page paints.
+- The visual direction is "Two worlds" (see DESIGN.md): light from the Kessler Game plots, dark from Shifter. It replaced the green "Field Notes" look on December 31, 2026.
+- Typography is Libre Franklin only.
+- The theme switch opens like a portal; there is no pointer glow or tilt.
 - Keep project claims grounded in supplied evidence and prefer real project screenshots, gameplay, or artifacts over decorative visual filler.
 - `ask.html` is a transparent AI portfolio guide, not an impersonation of Khanh. It sends questions only to the separately deployed `worker/` Cloudflare Worker.
 - The Worker uses the approved facts in `worker/src/knowledge.js`, restricts browser origins, rate-limits requests, and keeps the Gemini API key out of GitHub Pages. `chat-config.js` points to `https://khanh-portfolio-chat.thuykhanh2642.workers.dev/ask`.

@@ -3,151 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%231a2430%27/%3E%3Cpath d=%27M5 5h9v9H5z%27 fill=%27%233a68c8%27/%3E%3Cpath d=%27M14 14h5v5h-5z%27 fill=%27%23f1bf77%27/%3E%3C/svg%3E">
-  <meta name="description" content="Khanh Nguyen is a DigiPen Computer Science graduate building reinforcement learning systems, machine learning tools, and games.">
-  <title>Khanh Nguyen | RL, ML, and Games</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
+  <meta name="description" content="Khanh Nguyen is a DigiPen computer science graduate in Seattle who works on reinforcement learning, machine learning and games.">
+  <title>Khanh Nguyen, machine learning and software</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Khanh Nguyen | RL, ML, and Games">
-  <meta property="og:description" content="Khanh Nguyen is a DigiPen Computer Science graduate building reinforcement learning systems, machine learning tools, and games.">
+  <meta property="og:title" content="Khanh Nguyen, machine learning and software">
+  <meta property="og:description" content="Khanh Nguyen is a DigiPen computer science graduate in Seattle who works on reinforcement learning, machine learning and games.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
-  <meta property="og:image:alt" content="Gameplay from the Kessler Game environment showing the XFC controller.">
+  <meta property="og:image:alt" content="The controller playing Kessler Game.">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="home.css">
 </head>
-<body class="home-page quiet-home">
-  <nav class="quiet-nav" aria-label="Primary navigation">
-    <div class="quiet-shell quiet-nav-inner">
-      <a class="quiet-brand" href="index.html">Khanh Nguyen</a>
-      <div class="quiet-nav-links">
-        <a class="active" href="index.html" aria-current="page">Home</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="page">
+      <a class="name" href="index.html" aria-current="page">Khanh Nguyen</a>
+      <nav aria-label="Main">
         <a href="projects.html">Projects</a>
-        <a href="xfc.html">XFC Case Study</a>
         <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-ask" href="ask.html">Ask me <span>Prototype</span></a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+        <a href="ask.html">Chatbot</a>
+      </nav>
+      <button class="theme-toggle" type="button">Dark mode</button>
     </div>
-  </nav>
+  </header>
 
-  <main>
-    <section class="quiet-hero" aria-labelledby="home-title">
-      <div class="quiet-shell quiet-hero-grid">
-        <div class="quiet-hero-copy">
-          <p class="quiet-greeting">Hi, I’m Khanh.</p>
-          <h1 id="home-title">RL systems, ML tools, and games.</h1>
-          <p class="quiet-lead">I’m a Computer Science graduate from DigiPen working across reinforcement learning, machine learning, and software projects.</p>
-          <div class="quiet-actions">
-            <a class="quiet-button quiet-button-primary" href="projects.html">View projects</a>
-            <a class="quiet-button quiet-button-secondary" href="resume.html">Resume</a>
-          </div>
-          <ul class="quiet-tags" aria-label="Technical focus">
-            <li>PyTorch</li>
-            <li>Reinforcement Learning</li>
-            <li>Computer Vision</li>
-            <li>C/C++</li>
-          </ul>
+  <main id="main" class="page">
+    <section class="intro">
+      <h1>Hi, I’m Khanh. I train AI to play games, and I helped ship a game on Steam.</h1>
+      <div class="intro-body">
+        <div>
+          <p>I finished my computer science degree at DigiPen in December 2026, specializing in machine learning. I live in the Seattle area and I’m open to machine learning, AI and software jobs: new-grad, full-time, internship or contract.</p>
+          <p class="intro-links"><a class="button" href="resume.html">Read my resume</a> <a href="mailto:thuykhanh2642@gmail.com">Email me</a></p>
         </div>
-
-        <figure class="quiet-hero-media">
-          <a href="xfc.html" aria-label="Open the XFC case study">
-            <video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" width="960" height="642" autoplay muted loop playsinline aria-label="The RL controller clearing a ring of asteroids in the Kessler Game."></video>
-          </a>
-          <figcaption>Kessler Game · RL controller, donut ring scenario</figcaption>
+        <figure>
+          <a href="xfc.html" aria-label="Read about the Kessler Game controller"><video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" width="960" height="642" autoplay muted loop playsinline aria-label="A small green ship inside a ring of grey asteroids, turning and shooting them one by one."></video></a>
+          <figcaption>Our controller playing Kessler Game. It has to shoot the asteroids without being hit.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="quiet-work" aria-labelledby="work-title">
-      <div class="quiet-shell">
-        <div class="quiet-section-head">
-          <h2 id="work-title">Selected work</h2>
-          <a href="projects.html">All projects</a>
-        </div>
+    <section aria-labelledby="projects">
+      <h2 id="projects" class="home-head">Projects</h2>
 
-        <article class="quiet-feature-project">
-          <a class="quiet-project-image quiet-project-chart" href="xfc.html">
-            <img src="XFC/full/scenario_performance_best.png" width="1800" height="990" loading="lazy" alt="Bar chart of the XFC controller's reward across eight scenarios, highest in crossing lanes and lowest in asteroid rain.">
-          </a>
-          <div class="quiet-project-copy">
-            <h3>RL controller for the Kessler Game</h3>
-            <p>Built for the Explainable Fuzzy Competition with fuzzy control, PPO, and staged training across multiple scenario groups.</p>
-            <div class="quiet-project-meta">Python · PyTorch · PPO · Fuzzy Logic</div>
-            <a class="quiet-text-link" href="xfc.html">Read the case study</a>
-          </div>
-        </article>
-
-        <div class="quiet-project-list">
-          <a class="quiet-project-row" href="stock.html">
-            <span class="quiet-project-name">Stock Prediction Model</span>
-            <span>Time-series features and validation in Streamlit.</span>
-            <span class="quiet-project-type">ML application</span>
-          </a>
-          <a class="quiet-project-row" href="https://github.com/thuykhanh2642/Task-Parser-Assistant" target="_blank" rel="noopener noreferrer">
-            <span class="quiet-project-name">Task Parser Assistant</span>
-            <span>FastAPI service and Chrome extension for local task reminders.</span>
-            <span class="quiet-project-type">Software tool</span>
-          </a>
-          <a class="quiet-project-row" href="projects.html#zerodce">
-            <span class="quiet-project-name">ZeroDCE Low-Light Enhancement</span>
-            <span>Reduced ZeroDCE model with image and webcam inference.</span>
-            <span class="quiet-project-type">Computer vision</span>
-          </a>
-          <a class="quiet-project-row" href="shifter.html">
-            <span class="quiet-project-name">Shifter</span>
-            <span>Published 2D puzzle platformer with UI, settings, audio, and save work.</span>
-            <span class="quiet-project-type">Steam release</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="quiet-focus" aria-labelledby="focus-title">
-      <div class="quiet-shell quiet-focus-grid">
-        <h2 id="focus-title">What I work on</h2>
-        <div class="quiet-focus-list">
-          <article>
-            <h3>Reinforcement learning</h3>
-            <p>Policy training, control decisions, staged scenarios, and evaluation.</p>
-          </article>
-          <article>
-            <h3>Machine learning</h3>
-            <p>Feature pipelines, model validation, computer vision, and practical ML apps.</p>
-          </article>
-          <article>
-            <h3>Games and tools</h3>
-            <p>Interactive software, C/C++ projects, and systems built for people to use.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="quiet-close" aria-labelledby="close-title">
-      <div class="quiet-shell quiet-close-inner">
+      <article class="feature">
+        <figure><img class="plot" src="XFC/full/trajectory_crossing_lanes.png" width="1440" height="1080" loading="lazy" alt="Plot of one run: the ship’s path in blue, tangled with the orange tracks of the asteroids it was aiming at."></figure>
         <div>
-          <h2 id="close-title">Want the full picture?</h2>
-          <p>Projects, technical detail, and contact information are all here.</p>
+          <h3><a href="xfc.html">Kessler Game controller</a></h3>
+          <p>My team built this for the 2026 Explainable Fuzzy Competition. The ship copies a rule-based expert first, then learns to fly better by playing. Shooting stays with hand-written rules.</p>
+          <p>I did most of the AI work. Cutting the policy from four action heads to two, along with changes to the training loop, roughly halved training time.</p>
         </div>
-        <div class="quiet-close-links">
-          <a href="resume.html">Open resume</a>
-          <a href="contact.html">Get in touch</a>
+      </article>
+
+      <article class="feature feature-flip">
+        <figure>
+          <img class="in-light" src="Shifter/shifter1.jpg" width="1920" height="1080" alt="Shifter's light world: a black ink stick figure runs past a tree towards a portal.">
+          <img class="in-dark" src="Shifter/shifter2.jpg" width="1920" height="1080" alt="Shifter's dark world: the figure climbs stairs in a beam of yellow light from a portal.">
+          <figcaption class="in-light">This is the light world. Switch the site to dark mode to see the other one.</figcaption>
+          <figcaption class="in-dark">This is the dark world. Switch the site to light mode to see the other one.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="shifter.html">Shifter</a></h3>
+          <p>A puzzle platformer where portals move you between a light world and a dark one. Five of us made it in our first year at DigiPen, in C and C++, on an engine we wrote ourselves. I did the audio engine, saving, settings and menus.</p>
+          <p class="more"><a href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">It’s free on Steam</a></p>
         </div>
+      </article>
+
+      <div class="brief-list">
+        <article>
+          <h3><a href="stock.html">StockModel</a></h3>
+          <p>I started this in 2024 to predict whether a stock would go up or down. Seventeen tests later, nothing I’ve tried does that usefully, and the app says so. What holds up is its range for the next close: about 79% of closes land inside the 80% range.</p>
+        </article>
+        <article>
+          <h3><a href="projects.html#zerodce">Low-light camera</a></h3>
+          <p>A small network that brightens dark photos and live webcam video. It has 17,080 parameters where the original has 79,416, and it ran at 15 to 20 frames a second on a six-year-old laptop i5.</p>
+        </article>
+        <article>
+          <h3><a href="projects.html#task-parser">Task Parser</a></h3>
+          <p>Type “Email Sarah about the launch plan tomorrow at 3pm” into a Chrome extension and it sets the reminder.</p>
+        </article>
       </div>
+      <p class="more"><a href="projects.html">All seven projects</a></p>
+    </section>
+
+    <section class="aside" aria-labelledby="outside">
+      <h2 id="outside" class="home-head">Away from the computer</h2>
+      <p>I was the main builder of an office in my backyard, from the foundation to the drywall. I fix my own car when I can and 3D print the small parts for it. I try to play tennis every week. One of my favorite hikes is Mailbox Peak by the Old Trail, and it’s a hard one.</p>
     </section>
   </main>
 
-  <footer class="quiet-footer">
-    <div class="quiet-shell">
-      <span>Khanh Nguyen</span>
-      <span id="year">2026</span>
+  <footer class="site-foot">
+    <div class="page">
+      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>
 

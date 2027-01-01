@@ -3,110 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2306101d%27/%3E%3Cpath d=%27M5 5h9v9H5z%27 fill=%27%235eb8f7%27/%3E%3Cpath d=%27M14 14h5v5h-5z%27 fill=%27%23f4dc80%27/%3E%3C/svg%3E">
-  <meta name="description" content="Preview page for Khanh Nguyen's Shifter project.">
-  <title>Shifter | Khanh Nguyen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
+  <meta name="description" content="Shifter is a free 2D puzzle platformer on Steam, made by a team of five at DigiPen. Khanh Nguyen built the audio, saving, settings and menus.">
+  <title>Shifter, a puzzle platformer on Steam</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/shifter.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Shifter | Khanh Nguyen">
-  <meta property="og:description" content="Preview page for Khanh Nguyen's Shifter project.">
+  <meta property="og:title" content="Shifter, a puzzle platformer on Steam">
+  <meta property="og:description" content="Shifter is a free 2D puzzle platformer on Steam, made by a team of five at DigiPen. Khanh Nguyen built the audio, saving, settings and menus.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/shifter.html">
-  <meta property="og:image" content="https://thuykhanh2642.github.io/Shifter/shifter_steam.png">
-  <meta property="og:image:alt" content="Shifter on Steam.">
+  <meta property="og:image" content="https://thuykhanh2642.github.io/Shifter/shifter1.jpg">
+  <meta property="og:image:alt" content="Shifter's light world.">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <nav class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">Khanh Nguyen</a>
-      <div class="nav">
-        <a href="index.html">Home</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="page">
+      <a class="name" href="index.html">Khanh Nguyen</a>
+      <nav aria-label="Main">
         <a href="projects.html">Projects</a>
-        <a href="xfc.html">XFC Case Study</a>
         <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-ask" href="ask.html">Ask me <span>Prototype</span></a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+        <a href="ask.html">Chatbot</a>
+      </nav>
+      <button class="theme-toggle" type="button">Dark mode</button>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap page">
-    <section class="page-hero reveal">
-      <div class="card page-hero-card">
-        <div class="kicker">Project Preview</div>
-        <h1>Shifter.</h1>
-        <p class="lead">2D puzzle platformer built around portals, light-and-dark world shifting, and atmospheric exploration.</p>
-        <div class="btn-row">
-          <a class="btn primary" href="projects.html">Back to Projects</a>
-          <a class="btn secondary" href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">View on Steam</a>
-        </div>
-      </div>
-    </section>
+  <main id="main" class="page">
+    <article class="story">
+      <h1>Shifter</h1>
+      <p class="lead">A puzzle platformer where portals carry you between a light world and a dark one. The Steam page tells you not to linger in the dark, which is good advice.</p>
+      <p><a class="button" href="https://store.steampowered.com/app/3091540/Shifter/" target="_blank" rel="noopener noreferrer">Get it free on Steam</a></p>
+      <figure class="wide"><video controls preload="metadata" poster="Shifter/shifter1.jpg" width="1920" height="1080" aria-label="Shifter trailer"><source src="Shifter/Shifter%20on%20Steam.mp4" type="video/mp4"></video></figure>
 
-    <section class="section reveal">
-      <div class="stats-grid">
-        <article class="stat-card">
-          <span>Team</span>
-          <strong>5 People</strong>
-          <p class="muted">Built and shipped as a five-person game project.</p>
-        </article>
-        <article class="stat-card">
-          <span>Work</span>
-          <strong>Systems + UI</strong>
-          <p class="muted">Audio, settings, save progress, and gameplay-facing UI.</p>
-        </article>
-        <article class="stat-card">
-          <span>Release</span>
-          <strong>Steam</strong>
-          <p class="muted">Published build with trailer, store page assets, and screenshots.</p>
-        </article>
-      </div>
-    </section>
+      <h2>Who made it</h2>
+      <p>Five of us, as our first-year project at DigiPen. We called the team Stolen Portals. We wrote the engine from scratch in C and C++, and the game came out on Steam for Windows on August 16, 2024.</p>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Preview</div>
-          <h2>Trailer and Steam shots.</h2>
-        </div>
+      <h2>What I did</h2>
+      <p>I was responsible for the audio engine, including stereo sound and sounds that get quieter with distance. I also built saving, settings, graphics options, the menus and the in-game UI, and fixed plenty of bugs.</p>
+
+      <div class="pair wide">
+        <figure><a href="Shifter/shifter3.jpg"><img src="Shifter/shifter3.jpg" width="1920" height="1080" loading="lazy" alt="The light world: two buildings and a tree drawn in black ink on white, with a portal in the air."></a><figcaption>The light world</figcaption></figure>
+        <figure><a href="Shifter/shifter2.jpg"><img src="Shifter/shifter2.jpg" width="1920" height="1080" loading="lazy" alt="The dark world: the figure on a staircase, lit by a yellow beam from a portal."></a><figcaption>The dark world</figcaption></figure>
       </div>
-      <div class="preview-grid">
-        <figure class="card preview-card">
-          <div class="preview-frame preview-video">
-            <video controls preload="metadata" poster="Shifter/shifter_steam.png">
-              <source src="Shifter/Shifter on Steam.mp4" type="video/mp4">
-            </video>
-          </div>
-        </figure>
-      </div>
-      <div class="steam-shot-grid">
-        <a class="card steam-shot-frame" href="Shifter/shifter_steam.png" target="_blank" rel="noopener noreferrer">
-          <img loading="lazy" decoding="async" src="Shifter/shifter_steam.png" alt="Shifter Steam page image.">
-        </a>
-        <a class="card steam-shot-frame" href="Shifter/shifter1.jpg" target="_blank" rel="noopener noreferrer">
-          <img loading="lazy" decoding="async" src="Shifter/shifter1.jpg" alt="Shifter gameplay screenshot.">
-        </a>
-        <a class="card steam-shot-frame" href="Shifter/shifter2.jpg" target="_blank" rel="noopener noreferrer">
-          <img loading="lazy" decoding="async" src="Shifter/shifter2.jpg" alt="Shifter gameplay screenshot.">
-        </a>
-        <a class="card steam-shot-frame" href="Shifter/shifter3.jpg" target="_blank" rel="noopener noreferrer">
-          <img loading="lazy" decoding="async" src="Shifter/shifter3.jpg" alt="Shifter gameplay screenshot.">
-        </a>
-      </div>
-    </section>
+      <p class="more"><a href="projects.html">See the other projects</a></p>
+    </article>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>Khanh Nguyen</span>
-      <span id="year">2026</span>
+  <footer class="site-foot">
+    <div class="page">
+      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>
 

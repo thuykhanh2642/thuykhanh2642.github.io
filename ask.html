@@ -3,95 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ask Khanh Nguyen's portfolio assistant about his projects, technical background, hobbies, and interests.">
-  <title>Ask Me Anything | Khanh Nguyen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
+  <meta name="description" content="A chatbot that answers questions about Khanh Nguyen’s projects, background and hobbies.">
+  <title>Ask Khanh Nguyen’s chatbot</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/ask.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="Ask Me Anything | Khanh Nguyen">
-  <meta property="og:description" content="Ask Khanh Nguyen's portfolio assistant about his projects, technical background, hobbies, and interests.">
+  <meta property="og:title" content="Ask Khanh Nguyen’s chatbot">
+  <meta property="og:description" content="A chatbot that answers questions about Khanh Nguyen’s projects, background and hobbies.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/ask.html">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
-  <meta property="og:image:alt" content="Gameplay from the Kessler Game environment showing the XFC controller.">
+  <meta property="og:image:alt" content="The controller playing Kessler Game.">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="ask.css">
 </head>
 <body>
-  <!--
-    THESIS: A transparent portfolio guide makes the work easier to explore without pretending to be its author.
-    OWN-WORLD: Field Notes uses forest-ink surfaces, warm paper text, moss controls, editorial spacing, and restrained rules.
-    STORY: Visitors ask a concrete question, see only grounded answers, and can move to the relevant project or contact page.
-    FIRST VIEWPORT: A direct title and short disclosure lead into one generous conversation column with a compact question rail.
-    FORM: Editorial interview desk; seed unavailable because the local concept tool could not resolve the sandboxed home path.
-    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
-  -->
-  <nav class="topbar" aria-label="Primary navigation">
-    <div class="wrap">
-      <a class="brand" href="index.html">Khanh Nguyen</a>
-      <div class="nav">
-        <a href="index.html">Home</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="page">
+      <a class="name" href="index.html">Khanh Nguyen</a>
+      <nav aria-label="Main">
         <a href="projects.html">Projects</a>
-        <a href="xfc.html">XFC Case Study</a>
         <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-ask active" href="ask.html" aria-current="page">Ask me <span>Prototype</span></a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+        <a href="ask.html" aria-current="page">Chatbot</a>
+      </nav>
+      <button class="theme-toggle" type="button">Dark mode</button>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap page ask-page">
-    <section class="ask-intro" aria-labelledby="ask-title">
-      <h1 id="ask-title">Ask me anything.</h1>
-      <div class="ask-intro-copy">
-        <p>Projects, hobbies, games, sports, 3D printing, or the things I like to build and fix.</p>
-        <p class="ask-disclosure"><span>AI prototype</span> Answers use Gemini, or a Cloudflare-hosted model as backup, and the information I provided for this site. Questions and replies are saved for 30 days for training purposes. Do not include private information.</p>
+  <main id="main" class="page">
+    <div class="ask">
+      <h1>Ask my chatbot</h1>
+      <p class="lead">It’s an AI, not me. It answers from notes I wrote about my projects, background and hobbies, and it can get things wrong.</p>
+      <div class="ask-conversation" id="chat-log" aria-live="polite" aria-relevant="additions" tabindex="0" role="log" aria-label="Conversation">
+        <article class="ask-message" data-role="assistant">
+          <span>Chatbot</span>
+          <p>What would you like to know about Khanh?</p>
+        </article>
       </div>
-    </section>
-
-    <section class="ask-workspace" aria-label="Ask the portfolio prototype about Khanh">
-      <div class="ask-tools">
-        <div class="ask-suggestions">
-          <span>Suggested questions</span>
-          <div class="ask-prompts">
-            <button type="button" class="ask-prompt" data-question="What did Khanh build for the XFC competition?">XFC controller</button>
-            <button type="button" class="ask-prompt" data-question="What does Khanh do outside coding?">Outside coding</button>
-            <button type="button" class="ask-prompt" data-question="What games does Khanh like?">Favorite games</button>
-            <button type="button" class="ask-prompt" data-question="What does Khanh use his 3D printer for?">3D printing</button>
-          </div>
-        </div>
-        <a class="ask-contact-link" href="contact.html">Contact me directly</a>
+      <div class="ask-prompts" role="group" aria-label="Example questions">
+        <button type="button" class="ask-prompt" data-question="What did Khanh build for the XFC competition?">What did Khanh build for XFC?</button>
+        <button type="button" class="ask-prompt" data-question="What does Khanh do outside coding?">What does he do outside coding?</button>
+        <button type="button" class="ask-prompt" data-question="What games does Khanh like?">What games does he like?</button>
+        <button type="button" class="ask-prompt" data-question="What does Khanh use his 3D printer for?">What does he 3D print?</button>
       </div>
-
-      <section class="ask-chat" aria-label="Portfolio question and answer">
-        <div class="ask-conversation" id="chat-log" aria-live="polite" aria-relevant="additions">
-          <article class="ask-message" data-role="assistant">
-            <span>Portfolio guide</span>
-            <p>Ask about my work, hobbies, interests, or anything else covered here.</p>
-          </article>
-        </div>
-
-        <form class="ask-form" id="chat-form">
-          <label for="chat-question">Your question</label>
-          <div class="ask-composer">
-            <textarea id="chat-question" name="question" rows="2" maxlength="800" placeholder="What do you do outside coding?" required></textarea>
-            <button class="btn primary" id="chat-submit" type="submit">Ask</button>
-          </div>
-          <span class="ask-status" id="chat-status" role="status" aria-live="polite"></span>
-        </form>
-      </section>
-    </section>
+      <form class="ask-form" id="chat-form">
+        <label for="chat-question">Your question</label>
+        <textarea id="chat-question" name="question" rows="3" maxlength="800" aria-describedby="chat-privacy" required></textarea>
+        <button class="button" id="chat-submit" type="submit">Send</button>
+        <span class="ask-status" id="chat-status" role="status" aria-live="polite"></span>
+      </form>
+      <p class="note" id="chat-privacy">Questions and replies are saved for 30 days for training purposes, so please leave out anything private. Answers come from Google’s Gemini, or a model hosted by Cloudflare if Gemini is down.</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>Khanh Nguyen</span>
-      <span id="year">2026</span>
+  <footer class="site-foot">
+    <div class="page">
+      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>
 

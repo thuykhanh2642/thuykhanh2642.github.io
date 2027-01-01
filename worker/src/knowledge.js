@@ -349,82 +349,74 @@ Important limitations:
 - Do not attribute the entire team project solely to Khanh.
 
 
-## Stock Prediction Model
+## StockModel
+
+Also called:
+- Stock Prediction Model (the name on the resume)
 
 Type:
+- Stock research app
 - Applied machine learning
 - Time-series modeling
-- Financial ML experimentation
 
 Team:
-- Team of 3
+- The first version was a team of 3.
 
-Technology:
+Status:
+- Started in September 2024 and still in active development.
+
+What it is now:
+- A research app that runs on Khanh's own computer and opens in the browser.
+- Charts daily prices and estimates the range of the next close.
+- Scans about 5,900 US stocks before the market opens and records what the
+  biggest movers did next.
+- Records every forecast before its outcome is known and never changes it
+  afterwards.
+
+Technology now:
 - Python
-- Streamlit
+- FastAPI
+- HTML, CSS and JavaScript
 - Scikit-Learn
 - XGBoost
-- cuML
 - pandas
 - NumPy
-- GPU acceleration
+- yFinance
 
-Purpose:
-- Experimental platform for predicting short-term stock direction and studying
-  how machine-learning techniques behave on noisy financial time-series data.
+Results, tested on days the forecasts had not seen:
+- Range of the next close: about 79% of closes landed inside the 80% range. It
+  is less certain when earnings are due.
+- The same range, updated each morning: 14% better than the evening version, on
+  all 20 stocks tested.
+- Morning warning of a bad market day: caught 5 of the 15 worst days, with 4
+  false alarms.
+- Up or down: about as good as a coin flip.
+- Beating the market over five days: right on 53.1% of its calls, while a
+  one-line rule got 52.4% on the same days. It did not pass.
 
-Model progression:
-- Linear Regression
-- Ridge Regression
-- Lasso Regression
-- Exploratory clustering approaches
-- Random Forest
-- XGBoost
-- GPU-accelerated Random Forest using cuML
+Direction research:
+- Seventeen tests looked for a way to predict direction. Sixteen missed pass
+  marks set beforehand. The seventeenth passed, then found nothing in its final
+  check on reserved stocks.
+- Conclusion: nothing tried so far predicts direction usefully.
+- The tests were run with help from Claude, an AI assistant. No one has reviewed
+  the direction tests independently.
 
-Features explored include:
-- RSI
-- MACD
-- Bollinger Bands
-- Moving averages
-- EMA
-- Lagged price features
-- Returns
-- Volatility
-- OBV
-- VWAP
-- Other engineered market features
-
-Technical focus:
-- Leakage-aware time-series evaluation
-- Time-series validation
-- Feature engineering
-- Hyperparameter optimization
-- Model comparison
-- GPU-accelerated experimentation
-- Backtesting
-
-Validation:
-- TimeSeriesSplit
-- Walk-forward-style evaluation
-- RandomizedSearchCV
-- GridSearchCV
-- Other time-series validation strategies when appropriate
-
-Recorded experimental results:
-- Approximately 0.76 F1 for predicting upward price movement in one documented
-  experiment.
-- Approximately 0.69 weighted F1 overall in that experiment.
+First version (2024-2025):
+- A Streamlit dashboard for predicting short-term stock direction.
+- Model progression: Linear, Ridge and Lasso Regression, exploratory clustering,
+  Random Forest, XGBoost, and GPU-accelerated Random Forest using cuML.
+- Features included RSI, MACD, Bollinger Bands, moving averages, EMA, lagged
+  prices, returns, volatility, OBV and VWAP.
+- Validation used TimeSeriesSplit, walk-forward-style evaluation,
+  RandomizedSearchCV and GridSearchCV.
+- One early experiment recorded about 0.76 F1 for upward price movement and
+  about 0.69 weighted F1 overall.
 
 Important:
-- These results belong to specific historical experiments.
-- They must not be generalized to unseen stocks or future market conditions.
-
-Current status:
-- Khanh still revisits the project occasionally to experiment with new models,
-  features, and evaluation techniques.
-- He views the project as an ongoing ML experimentation platform rather than a
-  solved stock-prediction system.
+- The 0.76 and 0.69 F1 scores belong to one early experiment. If you mention
+  them, also say that the up-or-down model now performs about like a coin flip.
+- Results must not be generalized to unseen stocks or future market conditions.
 
 Safety:
 - Never present this project as financial advice.
@@ -769,7 +761,7 @@ Shifter / Sky Slinger:
 ZeroDCE:
 - Expanded into deep learning and computer vision.
 
-Stock Prediction Model:
+StockModel:
 - Added time-series ML, feature engineering, model evaluation, GPU
   acceleration, and experimentation with multiple model families.
 
@@ -808,7 +800,7 @@ Portfolio:
 - Home: index.html
 - Projects: projects.html
 - XFC case study: xfc.html
-- Stock Prediction preview: stock.html
+- StockModel page: stock.html
 - Shifter preview: shifter.html
 - Resume page: resume.html
 - Resume PDF: KhanhNguyen_Resume.pdf
@@ -820,7 +812,7 @@ Profiles:
 
 Project repositories and releases:
 - XFC RL Controller (team repository): https://github.com/Jort12/Fuzzy-Comp
-- Stock Prediction Model: https://github.com/thuykhanh2642/StockModel
+- StockModel: https://github.com/thuykhanh2642/StockModel
 - Task Parser Assistant: https://github.com/thuykhanh2642/Task-Parser-Assistant
 - Caro: Five in a Row: https://github.com/thuykhanh2642/Caro-Five-in-a-roll
 - Shifter on Steam: https://store.steampowered.com/app/3091540/Shifter/
@@ -952,19 +944,20 @@ Applied AI:
 - XFC RL Controller
 - ZeroDCE
 - PillaK
-- Stock Prediction Model
+- StockModel
 
 Time-series ML:
-- Stock Prediction Model
+- StockModel
 
 GPU ML:
-- Stock Prediction Model
+- StockModel
 
 NLP:
 - Task Parser Assistant
 
 FastAPI:
 - Task Parser Assistant
+- StockModel
 
 Browser extensions:
 - Task Parser Assistant

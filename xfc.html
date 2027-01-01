@@ -3,316 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2306101d%27/%3E%3Cpath d=%27M5 5h9v9H5z%27 fill=%27%235eb8f7%27/%3E%3Cpath d=%27M14 14h5v5h-5z%27 fill=%27%23f4dc80%27/%3E%3C/svg%3E">
-  <meta name="description" content="Case study for Khanh Nguyen's reinforcement learning controller built for the Kessler Game environment used in the Explainable Fuzzy Competition.">
-  <title>XFC Case Study | Khanh Nguyen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23fff%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%276%27 ry=%2710%27 fill=%27%2314161a%27/%3E%3C/svg%3E">
+  <meta name="description" content="How my team trained a fuzzy logic and reinforcement learning controller for Kessler Game, what we tried first, and how it scored.">
+  <title>Kessler Game controller by Khanh Nguyen</title>
   <link rel="canonical" href="https://thuykhanh2642.github.io/xfc.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khanh Nguyen">
-  <meta property="og:title" content="XFC Case Study | Khanh Nguyen">
-  <meta property="og:description" content="Case study for Khanh Nguyen's reinforcement learning controller built for the Kessler Game environment used in the Explainable Fuzzy Competition.">
+  <meta property="og:title" content="Kessler Game controller by Khanh Nguyen">
+  <meta property="og:description" content="How my team trained a fuzzy logic and reinforcement learning controller for Kessler Game, what we tried first, and how it scored.">
   <meta property="og:url" content="https://thuykhanh2642.github.io/xfc.html">
   <meta property="og:image" content="https://thuykhanh2642.github.io/XFC/share.jpg">
-  <meta property="og:image:alt" content="Gameplay from the Kessler Game environment showing the XFC controller.">
+  <meta property="og:image:alt" content="The controller playing Kessler Game.">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <nav class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">Khanh Nguyen</a>
-      <div class="nav">
-        <a href="index.html">Home</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="page">
+      <a class="name" href="index.html">Khanh Nguyen</a>
+      <nav aria-label="Main">
         <a href="projects.html">Projects</a>
-        <a class="active" href="xfc.html">XFC Case Study</a>
         <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-ask" href="ask.html">Ask me <span>Prototype</span></a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+        <a href="ask.html">Chatbot</a>
+      </nav>
+      <button class="theme-toggle" type="button">Dark mode</button>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap page">
-    <section class="page-hero reveal">
-      <div class="case-grid case-hero-grid">
-        <div class="card page-hero-card">
-          <div class="kicker">Case Study</div>
-          <h1>Hybrid RL controller for Kessler Game.</h1>
-          <p class="lead">Built for the Kessler Game environment used in the Explainable Fuzzy Competition, combining fuzzy logic, PPO, and staged training across multiple scenario groups.</p>
-          <div class="btn-row">
-            <a class="btn primary" href="projects.html">Back to Projects</a>
-            <a class="btn secondary" href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">Team GitHub</a>
-            <a class="btn secondary" href="resume.html">See Resume</a>
-          </div>
-        </div>
-        <aside class="card preview-card hero-preview-card">
-          <a class="preview-frame preview-video" href="XFC/rl_donut_ring.mp4" target="_blank" rel="noreferrer">
-            <video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" autoplay muted loop playsinline aria-label="The RL controller clearing a ring of asteroids in the Kessler Game."></video>
-          </a>
-        </aside>
-      </div>
-    </section>
+  <main id="main" class="page">
+    <article class="story">
+      <h1>Teaching a ship to play Kessler Game</h1>
+      <p class="lead">Kessler Game is an asteroid-shooting simulation used in the Explainable Fuzzy Competition. Each team writes a controller, and the controller flies the ship. Mine built this one for the 2026 competition.</p>
+      <p>I did most of the AI work: the PPO training, the neuro-fuzzy controllers, and the imitation learning. <a href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">The team’s code is on GitHub.</a></p>
 
-    <section class="section reveal">
-      <div class="stats-grid">
-        <article class="stat-card">
-          <span>Approach</span>
-          <strong>Hybrid</strong>
-          <p class="muted">Combined fuzzy logic structure with PPO reinforcement learning.</p>
-        </article>
-        <article class="stat-card">
-          <span>Training Setup</span>
-          <strong>Staged</strong>
-          <p class="muted">Used foundation, motion, pressure, and full scenario groups during training.</p>
-        </article>
-        <article class="stat-card">
-          <span>Training Result</span>
-          <strong>50%</strong>
-          <p class="muted">Reduced training time while maintaining controller performance.</p>
-        </article>
-        <article class="stat-card">
-          <span>Decision Signals</span>
-          <strong>TTC</strong>
-          <p class="muted">Used time-to-collision, relative velocity, and proximity for prioritization.</p>
-        </article>
-      </div>
-    </section>
+      <figure class="wide"><video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" width="960" height="642" autoplay muted loop playsinline aria-label="A small green ship inside a ring of grey asteroids, turning and shooting them one by one."></video><figcaption>The trained controller in the donut ring scenario.</figcaption></figure>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Visual Proof</div>
-          <h2>Charts, diagrams, and run output.</h2>
-        </div>
-      </div>
-      <div class="proof-grid">
-        <figure class="card proof-card">
-          <a class="proof-frame" href="XFC/pipeline.png" target="_blank" rel="noreferrer">
-            <img loading="lazy" decoding="async" src="XFC/pipeline.png" alt="Pipeline diagram for the XFC training setup.">
-          </a>
-          <figcaption class="proof-caption">
-            <strong>Training pipeline</strong>
-            End-to-end flow for the controller, training loop, and evaluation pass.
-          </figcaption>
-        </figure>
-        <div class="proof-stack">
-          <figure class="card proof-card">
-            <a class="proof-frame proof-frame-tall" href="XFC/ppo.gif" target="_blank" rel="noreferrer">
-              <img loading="lazy" decoding="async" src="XFC/ppo.webp" width="800" height="194" alt="Animated XFC gameplay run using the PPO controller.">
-            </a>
-          </figure>
-          <figure class="card proof-card">
-            <a class="proof-frame proof-frame-tall" href="XFC/rl_crossing_lanes.mp4" target="_blank" rel="noreferrer">
-              <video src="XFC/rl_crossing_lanes.mp4" poster="XFC/rl_crossing_lanes.jpg" autoplay muted loop playsinline aria-label="The RL controller dodging and shooting asteroids in the crossing lanes scenario."></video>
-            </a>
-          </figure>
-          <figure class="card proof-card">
-            <a class="proof-frame" href="XFC/full/trajectory_crossing_lanes.png" target="_blank" rel="noreferrer">
-              <img loading="lazy" decoding="async" src="XFC/full/trajectory_crossing_lanes.png" alt="Crossing lanes trajectory plot from XFC evaluation.">
-            </a>
-            <figcaption class="proof-caption">
-              <strong>Trajectory view</strong>
-              Evaluation path from the crossing lanes scenario.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="proof-grid proof-grid-charts">
-        <figure class="card proof-card">
-          <a class="proof-frame" href="XFC/full/training_reward_curve.png" target="_blank" rel="noreferrer">
-            <img loading="lazy" decoding="async" src="XFC/full/training_reward_curve.png" alt="Training reward curve for the XFC controller.">
-          </a>
-          <figcaption class="proof-caption">
-            <strong>Training reward curve</strong>
-            Reward trend from the full training run.
-          </figcaption>
-          <div class="proof-metrics">
-            <span class="proof-metric">Train Avg: 316.7</span>
-            <span class="proof-metric">All Avg: 288.3</span>
-          </div>
-        </figure>
-        <figure class="card proof-card">
-          <a class="proof-frame" href="XFC/full/scenario_performance_best.png" target="_blank" rel="noreferrer">
-            <img loading="lazy" decoding="async" src="XFC/full/scenario_performance_best.png" alt="Scenario performance bar chart for the XFC controller.">
-          </a>
-          <figcaption class="proof-caption">
-            <strong>Scenario performance</strong>
-            Scenario-by-scenario reward results from the strongest run.
-          </figcaption>
-          <div class="proof-metrics">
-            <span class="proof-metric">crossing_lanes: 935</span>
-            <span class="proof-metric">Hits: 363</span>
-            <span class="proof-metric">Deaths: 24</span>
-          </div>
-        </figure>
-      </div>
-    </section>
+      <h2>What makes it hard</h2>
+      <p>The controller sets thrust, turning, firing and mines all at once, in real time. Flying well isn’t enough if the ship never lines up a shot, and a policy that learns one layout of asteroids can fall apart on the next.</p>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Problem</div>
-          <h2>Coordinated control in real time.</h2>
-        </div>
-        <p>The controller needed to navigate, orient, engage threats, and stay consistent across changing scenarios.</p>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <p>The Kessler Game demands fast decisions across coupled control tasks. Good movement alone is not enough. The controller needs coordinated outputs, stable learning, and behavior that generalizes beyond one setup.</p>
-        </article>
-        <aside class="card">
-          <ul class="list">
-            <li><strong>Navigation pressure</strong>Movement and rotation decisions affect survivability and positioning.</li>
-            <li><strong>Combat pressure</strong>Fire and mine actions have to align with threat timing and intent.</li>
-            <li><strong>Generalization pressure</strong>The controller needs scenario awareness instead of brittle one-off behavior.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+      <h2>What we tried first</h2>
+      <p><strong>Hand-written fuzzy rules.</strong> Easy to read, but the rules were tuned by hand and didn’t carry over well between scenarios.</p>
+      <p><strong>Fuzzy actor-critic.</strong> Some versions were too slow, and others were too limited to learn reliably.</p>
+      <p><strong>Imitation learning.</strong> We trained a fuzzy network to copy the hand-written controller, then used DAgger to correct it in situations it got itself into, collecting more than 100,000 samples along the way. It could only get as good as the controller it was copying, but it gave us a strong starting point.</p>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Earlier Approaches</div>
-          <h2>How the controller evolved.</h2>
-        </div>
-        <p>The final PPO setup came after a few simpler versions that made the tradeoffs clearer.</p>
-      </div>
-      <div class="evolution-grid">
-        <article class="card evolution-card">
-          <h3>Hybrid fuzzy controller</h3>
-          <p>Easy to inspect, but still tied to hand-tuned rules and harder to adapt across scenarios.</p>
-        </article>
-        <article class="card evolution-card">
-          <h3>Actor-critic variants</h3>
-          <p>The early fuzzy actor-critic versions were either too slow in practice or too limited to learn reliably.</p>
-        </article>
-        <article class="card evolution-card">
-          <h3>Behavior cloning + DAgger</h3>
-          <p>Useful as a warm start, but still capped by the expert policy and not enough on its own.</p>
-        </article>
-        <article class="card evolution-card">
-          <h3>PPO</h3>
-          <p>Clipped updates were more stable, and the later shared maneuver policy became the final direction.</p>
-        </article>
-      </div>
-    </section>
+      <h2>What we ended up with</h2>
+      <p>The imitation model became the starting policy for PPO, a reinforcement learning method that improves a policy in small, limited steps. PPO learned thrust and turning. Firing and mines stayed with hand-written rules.</p>
+      <p>The network sees things like distance, heading error, approach speed and time to collision. It also gets a small adjustment for each scenario, so it can change its style without becoming a different model.</p>
+      <p>Our older design had a separate head for each of the four actions. Grouping them into combat and maneuvering made training steadier, and the policy was less likely to collapse after it got good. Together with early stopping and better batch sizes, that cut training time by about half.</p>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Approach</div>
-          <h2>Hybrid control for stability and speed.</h2>
-        </div>
-      </div>
-      <div class="case-grid">
-        <article class="card architecture-card">
-          <h3>System Design</h3>
-          <div class="diagram-row" style="margin-top:18px;">
-            <div class="node"><strong>Input State</strong><p>Scenario context, relative velocity, TTC, and spatial features.</p></div>
-            <div class="node"><strong>Fuzzy Policy</strong><p>Sugeno-based maneuver policy for thrust and turn decisions.</p></div>
-            <div class="node"><strong>Scenario Bias</strong><p>Scenario-conditioned offsets adapt the policy across encounter types.</p></div>
-          </div>
-          <div class="connector" style="margin:16px 0;"></div>
-          <div class="diagram-row">
-            <div class="node"><strong>Warm Start</strong><p>Behavior-cloning initialization improved early stability.</p></div>
-            <div class="node"><strong>PPO Loop</strong><p>GAE and KL early stopping improved training efficiency.</p></div>
-            <div class="node"><strong>Hybrid Control</strong><p>Learned maneuvering stayed paired with structured combat logic.</p></div>
-          </div>
-        </article>
-        <aside class="timeline-card">
-          <h3>Why this design</h3>
-          <ul class="list">
-            <li><strong>Warm-started policy</strong>Started PPO from a pretrained maneuver controller instead of a cold start.</li>
-            <li><strong>Scenario-conditioned policy</strong>Added small scenario-specific biases without discarding the fuzzy base model.</li>
-            <li><strong>Hybrid control split</strong>Kept learned maneuvering and structured combat logic in a practical setup.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+      <h2>Training</h2>
+      <p>We trained in groups of scenarios, easiest to read first, and weighted the hard ones so they came up more often.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Group</th><th scope="col">Scenarios</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Foundation</th><td>stock, donut ring, vertical wall left</td></tr>
+          <tr><th scope="row">Motion</th><td>asteroid rain, crossing lanes, spiral arms</td></tr>
+          <tr><th scope="row">Pressure</th><td>vertical wall left, asteroid rain, four corner</td></tr>
+          <tr><th scope="row">Full</th><td>all seven</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="wide"><a href="XFC/full/training_reward_curve.png"><img class="plot" src="XFC/full/training_reward_curve.png" width="1800" height="900" loading="lazy" alt="Reward for each of 1,000 training episodes, with a rolling average that rises early and then moves between about 200 and 350."></a><figcaption>The full run, 1,000 episodes. The average climbs early, then mostly levels off.</figcaption></figure>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Training Pipeline</div>
-          <h2>How the controller was trained.</h2>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="timeline-step">
-          <h3>1. Warm start</h3>
-          <p class="muted">Initialized PPO from the pretrained maneuver bundle instead of training from scratch.</p>
-        </div>
-        <div class="timeline-step">
-          <h3>2. Foundation stage</h3>
-          <p class="muted">Started with readable scenarios like stock, donut ring, and vertical wall to stabilize core movement behavior.</p>
-        </div>
-        <div class="timeline-step">
-          <h3>3. Motion and pressure stages</h3>
-          <p class="muted">Expanded into harder scenario groups to train crossing behavior, denser asteroid motion, and pressure handling.</p>
-        </div>
-        <div class="timeline-step">
-          <h3>4. PPO updates with scenario context</h3>
-          <p class="muted">Used GAE, mini-batch PPO, KL-based early stopping, and context inputs during the full run.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Results</div>
-          <h2>What improved.</h2>
-        </div>
-        <p>The team also placed 3rd in a pop-up hackathon held alongside the NAFIPS Conference in El Paso.</p>
-      </div>
-      <div class="grid-3">
-        <article class="stat-card">
-          <span>Efficiency</span>
-          <strong>50%</strong>
-          <p class="muted">Training-time reduction while maintaining controller quality.</p>
-        </article>
-        <article class="stat-card">
-          <span>Curriculum</span>
-          <strong>4 Stages</strong>
-          <p class="muted">Foundation, motion, pressure, and full scenario groups shaped the training run.</p>
-        </article>
-        <article class="stat-card">
-          <span>Behavior</span>
-          <strong>More Stable</strong>
-          <p class="muted">Threat prioritization and reward shaping improved consistency across scenarios.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="grid-2">
-        <article class="resume-card">
-          <div class="kicker">Takeaway</div>
-          <h3>Project summary</h3>
-          <p class="muted">This project combined reinforcement learning, fuzzy control, and staged scenario training into one controller, with measurable gains in training efficiency.</p>
-        </article>
-        <article class="contact-card">
-          <div class="kicker">Next Step</div>
-          <h3>Other projects</h3>
-          <div class="actions">
-            <a class="btn primary" href="projects.html">See All Projects</a>
-            <a class="btn secondary" href="contact.html">Contact</a>
-          </div>
-        </article>
-      </div>
-    </section>
+      <h2>How it scored</h2>
+      <p>These are the results of the best saved model from the full run, with its random exploration turned off.</p>
+      <div class="table-wrap"><table class="numbers">
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Reward</th><th scope="col">Hits</th><th scope="col">Deaths</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">crossing lanes</th><td>935</td><td>143</td><td>9</td></tr>
+          <tr><th scope="row">donut ring</th><td>485</td><td>74</td><td>3</td></tr>
+          <tr><th scope="row">stock</th><td>251</td><td>38</td><td>3</td></tr>
+          <tr><th scope="row">four corner</th><td>247</td><td>40</td><td>0</td></tr>
+          <tr><th scope="row">spiral arms</th><td>133</td><td>21</td><td>3</td></tr>
+          <tr><th scope="row">vertical wall left</th><td>126</td><td>20</td><td>3</td></tr>
+          <tr><th scope="row">sniper practice*</th><td>89</td><td>19</td><td>0</td></tr>
+          <tr><th scope="row">asteroid rain</th><td>41</td><td>8</td><td>3</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">All eight</th><td>288 average</td><td>363</td><td>24</td></tr></tfoot>
+      </table></div>
+      <p class="note">* Not part of training. We used it to check aiming.</p>
+      <p>Crossing lanes is both the best score and the most deaths, 9 of the 24. Asteroid rain is the weak spot, even though we made it come up more often in training.</p>
+      <figure class="wide"><a href="XFC/full/trajectory_crossing_lanes.png"><img class="plot" src="XFC/full/trajectory_crossing_lanes.png" width="1440" height="1080" loading="lazy" alt="The ship’s path in blue across the map, over orange lines showing each asteroid it targeted."></a><figcaption>One crossing lanes run. Blue is the ship, orange is whatever it was aiming at. The long straight blue lines are the ship leaving one edge of the map and coming back on the other.</figcaption></figure>
+      <p>The team also placed 3rd in a pop-up hackathon held alongside the NAFIPS conference in El Paso.</p>
+      <p class="more"><a href="projects.html">See the other projects</a></p>
+    </article>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>Khanh Nguyen</span>
-      <span id="year">2026</span>
+  <footer class="site-foot">
+    <div class="page">
+      <p class="foot-mail">Email me at <a href="mailto:thuykhanh2642@gmail.com">thuykhanh2642@gmail.com</a></p>
+      <p><a href="https://github.com/thuykhanh2642" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/khanh-n-468631223/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="KhanhNguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></p>
     </div>
   </footer>
 
