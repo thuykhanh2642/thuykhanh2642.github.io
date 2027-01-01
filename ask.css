@@ -1,5 +1,4 @@
-.ask{max-width:44rem}
-.ask-conversation{display:grid;align-content:start;gap:1.5rem;min-height:8rem;max-height:55vh;margin-top:1rem;padding-block:1rem 1.5rem;overflow-y:auto}
+.ask-conversation{display:grid;align-content:start;gap:1.5rem;min-height:8rem;max-height:55vh;padding-bottom:1.5rem;overflow-y:auto}
 .ask-message > span{display:block;margin-bottom:.15rem;color:var(--muted);font-size:.9375rem}
 .ask-message p{margin:0;white-space:pre-wrap}
 .ask-message[data-role="user"]{justify-self:end;max-width:85%;padding:.75rem 1rem;border-radius:3px;background:var(--field);color:var(--field-ink)}

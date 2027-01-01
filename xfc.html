@@ -39,62 +39,82 @@
   <main id="main" class="page">
     <article class="story">
       <h1>Kessler Game controller</h1>
-      <p class="lead">Hybrid fuzzy logic and reinforcement learning controller for the 2026 Explainable Fuzzy Competition (XFC).</p>
-      <p>Kessler Game is a 2D asteroid simulation developed by Thales. A controller sets the ship’s thrust, turn rate, firing and mine deployment at each time step. I implemented most of the AI systems on the team, including PPO training, the neuro-fuzzy controllers, behavior cloning and DAgger.</p>
-      <p><a href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">Team repository</a></p>
+      <div class="split">
+        <div>
+          <p class="lead">Hybrid fuzzy logic and reinforcement learning controller for the 2026 Explainable Fuzzy Competition (XFC).</p>
+          <p>Kessler Game is a 2D asteroid simulation developed by Thales. A controller sets the ship’s thrust, turn rate, firing and mine deployment at each time step. I implemented most of the AI systems on the team, including PPO training, the neuro-fuzzy controllers, behavior cloning and DAgger.</p>
+          <p class="repo"><a href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener noreferrer">Team repository</a></p>
+        </div>
+        <figure><video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" width="960" height="642" autoplay muted loop playsinline aria-label="Kessler Game: the ship at the center of a ring of asteroids, rotating and firing at them."></video><figcaption>Trained controller in the donut ring scenario.</figcaption></figure>
+      </div>
 
-      <figure class="wide"><video src="XFC/rl_donut_ring.mp4" poster="XFC/rl_donut_ring.jpg" width="960" height="642" autoplay muted loop playsinline aria-label="Kessler Game: the ship at the center of a ring of asteroids, rotating and firing at them."></video><figcaption>Trained controller in the donut ring scenario.</figcaption></figure>
+      <section class="part">
+        <h2>Earlier approaches</h2>
+        <div>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Approach</th><th scope="col">Outcome</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Hand-written fuzzy controller</th><td>Interpretable, but manually tuned and difficult to adapt across scenarios.</td></tr>
+              <tr><th scope="row">Fuzzy actor-critic</th><td>Some versions were too slow. Others were too limited to learn reliably.</td></tr>
+              <tr><th scope="row">Behavior cloning and DAgger</th><td>Trained on more than 100,000 state-action samples. Limited by the expert policy, and used as the starting point for PPO.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
 
-      <h2>Earlier approaches</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Approach</th><th scope="col">Outcome</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Hand-written fuzzy controller</th><td>Interpretable, but manually tuned and difficult to adapt across scenarios.</td></tr>
-          <tr><th scope="row">Fuzzy actor-critic</th><td>Some versions were too slow. Others were too limited to learn reliably.</td></tr>
-          <tr><th scope="row">Behavior cloning and DAgger</th><td>Trained on more than 100,000 state-action samples. Limited by the expert policy, and used as the starting point for PPO.</td></tr>
-        </tbody>
-      </table></div>
+      <section class="part">
+        <h2>Architecture</h2>
+        <div>
+          <p>The maneuver policy consists of two Sugeno fuzzy networks implemented in PyTorch, one for thrust and one for turn rate. Both use Gaussian membership functions over inputs such as distance, time to collision, heading error, approach speed and threat density. A scenario input adds a learned bias to each output, which lets one policy adapt to different scenarios.</p>
+          <p>Firing is controlled by a separate rule. With limited ammunition, the ship fires when an asteroid is in its line of fire. With unlimited ammunition, as in the recording above, it fires almost continuously. The trained controller does not deploy mines.</p>
+          <p>The original PPO design had four separate action heads. Grouping them into maneuver and combat reduced training complexity, and the policy became more reliable to train and less prone to collapse.</p>
+        </div>
+      </section>
 
-      <h2>Architecture</h2>
-      <p>The maneuver policy consists of two Sugeno fuzzy networks implemented in PyTorch, one for thrust and one for turn rate. Both use Gaussian membership functions over inputs such as distance, time to collision, heading error, approach speed and threat density. A scenario input adds a learned bias to each output, which lets one policy adapt to different scenarios.</p>
-      <p>Firing is controlled by a separate rule. With limited ammunition, the ship fires when an asteroid is in its line of fire. With unlimited ammunition, as in the recording above, it fires almost continuously. The trained controller does not deploy mines.</p>
-      <p>The original PPO design had four separate action heads. Grouping them into maneuver and combat reduced training complexity, and the policy became more reliable to train and less prone to collapse.</p>
+      <section class="part">
+        <h2>Training</h2>
+        <div>
+          <p>PPO starts from the imitation-learned weights and uses generalized advantage estimation, early stopping based on KL divergence, and tuned mini-batches. Training time fell by about 50% compared with the original design.</p>
+          <p>The reward adds 7 points for each asteroid hit and subtracts 4 for each death, with smaller terms for keeping distance from asteroids and for aiming.</p>
+          <p>Scenarios are grouped into stages, and more difficult scenarios are sampled more often.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Scenarios</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Foundation</th><td>Stock, donut ring, vertical wall left</td></tr>
+              <tr><th scope="row">Motion</th><td>Asteroid rain, crossing lanes, spiral arms</td></tr>
+              <tr><th scope="row">Pressure</th><td>Vertical wall left, asteroid rain, four corner</td></tr>
+              <tr><th scope="row">Full</th><td>All seven training scenarios</td></tr>
+            </tbody>
+          </table></div>
+          <figure class="wide"><a href="XFC/full/training_reward_curve.png"><img class="plot" src="XFC/full/training_reward_curve.png" width="1800" height="900" loading="lazy" alt="Episode reward over 1,000 training episodes with a 40-episode rolling mean."></a><figcaption>Episode reward over the 1,000-episode full run. The 40-episode rolling mean rises early and then stays between roughly 200 and 350.</figcaption></figure>
+        </div>
+      </section>
 
-      <h2>Training</h2>
-      <p>PPO starts from the imitation-learned weights and uses generalized advantage estimation, early stopping based on KL divergence, and tuned mini-batches. Training time fell by about 50% compared with the original design.</p>
-      <p>The reward adds 7 points for each asteroid hit and subtracts 4 for each death, with smaller terms for keeping distance from asteroids and for aiming.</p>
-      <p>Scenarios are grouped into stages, and more difficult scenarios are sampled more often.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Stage</th><th scope="col">Scenarios</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Foundation</th><td>Stock, donut ring, vertical wall left</td></tr>
-          <tr><th scope="row">Motion</th><td>Asteroid rain, crossing lanes, spiral arms</td></tr>
-          <tr><th scope="row">Pressure</th><td>Vertical wall left, asteroid rain, four corner</td></tr>
-          <tr><th scope="row">Full</th><td>All seven training scenarios</td></tr>
-        </tbody>
-      </table></div>
-      <figure class="wide"><a href="XFC/full/training_reward_curve.png"><img class="plot" src="XFC/full/training_reward_curve.png" width="1800" height="900" loading="lazy" alt="Episode reward over 1,000 training episodes with a 40-episode rolling mean."></a><figcaption>Episode reward over the 1,000-episode full run. The 40-episode rolling mean rises early and then stays between roughly 200 and 350.</figcaption></figure>
+      <section class="part">
+        <h2>Results</h2>
+        <div>
+          <p>Deterministic evaluation of the best checkpoint from the full run:</p>
+          <div class="table-wrap"><table class="numbers">
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Reward</th><th scope="col">Hits</th><th scope="col">Deaths</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Crossing lanes</th><td>935</td><td>143</td><td>9</td></tr>
+              <tr><th scope="row">Donut ring</th><td>485</td><td>74</td><td>3</td></tr>
+              <tr><th scope="row">Stock</th><td>251</td><td>38</td><td>3</td></tr>
+              <tr><th scope="row">Four corner</th><td>247</td><td>40</td><td>0</td></tr>
+              <tr><th scope="row">Spiral arms</th><td>133</td><td>21</td><td>3</td></tr>
+              <tr><th scope="row">Vertical wall left</th><td>126</td><td>20</td><td>3</td></tr>
+              <tr><th scope="row">Sniper practice*</th><td>89</td><td>19</td><td>0</td></tr>
+              <tr><th scope="row">Asteroid rain</th><td>41</td><td>8</td><td>3</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Mean reward, total hits and deaths</th><td>288</td><td>363</td><td>24</td></tr></tfoot>
+          </table></div>
+          <p class="note">* Evaluation only. Used to check firing and not included in training.</p>
+          <p>Crossing lanes produced the highest reward and also 9 of the 24 deaths. Asteroid rain remained the weakest scenario despite its higher sampling weight.</p>
+          <figure class="wide"><a href="XFC/full/trajectory_crossing_lanes.png"><img class="plot" src="XFC/full/trajectory_crossing_lanes.png" width="1440" height="1080" loading="lazy" alt="Trajectory plot for crossing lanes: the ship path in blue over the targeted asteroid tracks in orange."></a><figcaption>Ship path (blue) and targeted asteroid tracks (orange) in one crossing lanes run. Long straight blue segments mark the ship wrapping around the edge of the map.</figcaption></figure>
+          <p>The team also placed 3rd in a pop-up hackathon held alongside the NAFIPS conference in El Paso.</p>
+        </div>
+      </section>
 
-      <h2>Results</h2>
-      <p>Deterministic evaluation of the best checkpoint from the full run:</p>
-      <div class="table-wrap"><table class="numbers">
-        <thead><tr><th scope="col">Scenario</th><th scope="col">Reward</th><th scope="col">Hits</th><th scope="col">Deaths</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Crossing lanes</th><td>935</td><td>143</td><td>9</td></tr>
-          <tr><th scope="row">Donut ring</th><td>485</td><td>74</td><td>3</td></tr>
-          <tr><th scope="row">Stock</th><td>251</td><td>38</td><td>3</td></tr>
-          <tr><th scope="row">Four corner</th><td>247</td><td>40</td><td>0</td></tr>
-          <tr><th scope="row">Spiral arms</th><td>133</td><td>21</td><td>3</td></tr>
-          <tr><th scope="row">Vertical wall left</th><td>126</td><td>20</td><td>3</td></tr>
-          <tr><th scope="row">Sniper practice*</th><td>89</td><td>19</td><td>0</td></tr>
-          <tr><th scope="row">Asteroid rain</th><td>41</td><td>8</td><td>3</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="row">Mean reward, total hits and deaths</th><td>288</td><td>363</td><td>24</td></tr></tfoot>
-      </table></div>
-      <p class="note">* Evaluation only. Used to check firing and not included in training.</p>
-      <p>Crossing lanes produced the highest reward and also 9 of the 24 deaths. Asteroid rain remained the weakest scenario despite its higher sampling weight.</p>
-      <figure class="wide"><a href="XFC/full/trajectory_crossing_lanes.png"><img class="plot" src="XFC/full/trajectory_crossing_lanes.png" width="1440" height="1080" loading="lazy" alt="Trajectory plot for crossing lanes: the ship path in blue over the targeted asteroid tracks in orange."></a><figcaption>Ship path (blue) and targeted asteroid tracks (orange) in one crossing lanes run. Long straight blue segments mark the ship wrapping around the edge of the map.</figcaption></figure>
-      <p>The team also placed 3rd in a pop-up hackathon held alongside the NAFIPS conference in El Paso.</p>
       <p class="more"><a href="projects.html">All projects</a></p>
     </article>
   </main>

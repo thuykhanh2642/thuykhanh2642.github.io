@@ -41,59 +41,92 @@
       <h1>StockModel</h1>
       <p class="when">Updated January 1, 2027</p>
       <p class="lead">Local research application for US stocks, developed from a 2024 group project on predicting price direction.</p>
-      <p><a href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">Repository and test results</a></p>
+      <p class="repo"><a href="https://github.com/thuykhanh2642/StockModel" target="_blank" rel="noopener noreferrer">Repository and test results</a></p>
 
-      <h2>2024: Group project</h2>
-      <p>I started the project in 2024 with two teammates to predict whether a stock would rise or fall. We began with linear regression, added L1 (Lasso) and L2 (Ridge) regularization, and then moved to random forest classifiers and regressors. I later tested GPU-accelerated training with cuML, followed by XGBoost.</p>
-      <p>Features included RSI, MACD, Bollinger bands, moving averages and lagged closing prices. We also worked on calculating and interpreting volatility.</p>
+      <section class="part">
+        <h2>2024: Group project</h2>
+        <div>
+          <p>I started the project in 2024 with two teammates to predict whether a stock would rise or fall. We began with linear regression, added L1 (Lasso) and L2 (Ridge) regularization, and then moved to random forest classifiers and regressors. I later tested GPU-accelerated training with cuML, followed by XGBoost.</p>
+          <p>Features included RSI, MACD, Bollinger bands, moving averages and lagged closing prices. We also worked on calculating and interpreting volatility.</p>
+        </div>
+      </section>
 
-      <h2>Target leakage and overfitting</h2>
-      <p>One early experiment reported an F1 score of 0.76 for upward moves. The code from that period has two problems that inflate scores.</p>
-      <p>The target compared the current close with the previous one, while several features, including the 20-day moving average and RSI, already used the current close. Replaying the March 2025 version on five stocks gives an average accuracy of 60% on held-out days. With the next day’s close as the target, accuracy falls to 50%.</p>
-      <p>The models were also overfitted. In the same replay, the next-day random forest reached between 67% and 99% accuracy on its training data, depending on the stock. The dashboard evaluated each model on data that included its training period, which concealed the gap.</p>
+      <section class="part">
+        <h2>Target leakage and overfitting</h2>
+        <div>
+          <p>One early experiment reported an F1 score of 0.76 for upward moves. The code from that period has two problems that inflate scores.</p>
+          <p>The target compared the current close with the previous one, while several features, including the 20-day moving average and RSI, already used the current close. Replaying the March 2025 version on five stocks gives an average accuracy of 60% on held-out days. With the next day’s close as the target, accuracy falls to 50%.</p>
+          <p>The models were also overfitted. In the same replay, the next-day random forest reached between 67% and 99% accuracy on its training data, depending on the stock. The dashboard evaluated each model on data that included its training period, which concealed the gap.</p>
+        </div>
+      </section>
 
-      <h2>April 2026: Next-day target and held-out evaluation</h2>
-      <p>I returned to the project on my own fork, changed the target to the next day’s close, and reserved the most recent 20% of the data for evaluation. For GOOG, accuracy on 348 held-out days was 50.9%, compared with 49.7% for always predicting an increase.</p>
-      <figure class="wide"><a href="screenshot2.png"><img src="screenshot2.png" width="3718" height="1299" loading="lazy" alt="Streamlit dashboard showing a held-out accuracy of 0.509, a prediction timeline and a confusion matrix."></a><figcaption>Streamlit dashboard, April 2026: held-out results for GOOG.</figcaption></figure>
+      <section class="part">
+        <h2>April 2026: <span class="whole">Next-day</span> target and <span class="whole">held-out</span> evaluation</h2>
+        <div>
+          <p>I returned to the project on my own fork, changed the target to the next day’s close, and reserved the most recent 20% of the data for evaluation. For GOOG, accuracy on 348 held-out days was 50.9%, compared with 49.7% for always predicting an increase.</p>
+          <figure class="wide"><a href="screenshot2.png"><img src="screenshot2.png" width="3718" height="1299" loading="lazy" alt="Streamlit dashboard showing a held-out accuracy of 0.509, a prediction timeline and a confusion matrix."></a><figcaption>Streamlit dashboard, April 2026: held-out results for GOOG.</figcaption></figure>
+        </div>
+      </section>
 
-      <h2 id="prescreener">December 2026: Market Prescreener integration</h2>
-      <p>I was asked to build a tool that identifies large premarket moves and the related news, and developed it as a separate project, <a href="projects.html#prescreener">Market Prescreener</a>. During that work I saw that it could be connected to the earlier stock prediction project. The prescreener identifies stocks with unusual activity, and StockModel provides their charts and forecasts.</p>
-      <p>I rebuilt StockModel with a FastAPI backend and a JavaScript frontend in place of Streamlit, and integrated the prescreener as the Movers page. The page also records how each stock moves through the day and over the following five trading days.</p>
-      <figure class="full">
-          <a class="in-light" href="StockModel/movers-light.webp"><img src="StockModel/movers-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel Movers page: the 20 largest premarket moves, with a research summary for the selected stock."></a>
-          <a class="in-dark" href="StockModel/movers-dark.webp"><img src="StockModel/movers-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel Movers page: the 20 largest premarket moves, with a research summary for the selected stock."></a>
-        <figcaption>Movers page: premarket scan of December 31, 2026, 9:15 a.m. ET.</figcaption>
-      </figure>
+      <section class="part">
+        <h2 id="prescreener">December 2026: Market Prescreener integration</h2>
+        <div>
+          <p>I was asked to build a tool that identifies large premarket moves and the related news, and developed it as a separate project, <a href="projects.html#prescreener">Market Prescreener</a>. During that work I saw that it could be connected to the earlier stock prediction project. The prescreener identifies stocks with unusual activity, and StockModel provides their charts and forecasts.</p>
+          <p>I rebuilt StockModel with a FastAPI backend and a JavaScript frontend in place of Streamlit, and integrated the prescreener as the Movers page. The page also records how each stock moves through the day and over the following five trading days.</p>
+        </div>
+        <figure class="full">
+            <a class="in-light" href="StockModel/movers-light.webp"><img src="StockModel/movers-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel Movers page: the 20 largest premarket moves, with a research summary for the selected stock."></a>
+            <a class="in-dark" href="StockModel/movers-dark.webp"><img src="StockModel/movers-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel Movers page: the 20 largest premarket moves, with a research summary for the selected stock."></a>
+          <figcaption>Movers page: premarket scan of December 31, 2026, 9:15 a.m. ET.</figcaption>
+        </figure>
+      </section>
 
-      <h2>Range forecast</h2>
-      <p>Volatility tends to persist, so the size of the next move can be estimated even when its direction cannot. A linear regression predicts the next day’s trading range from the average ranges of the last 1, 5, 20 and 60 days and from scheduled earnings dates. The forecast width is calibrated on past data to contain 80% of closes.</p>
-      <p>On companies not used to design the method, 79% of closes fell inside the range.</p>
-      <figure class="full">
-          <a class="in-light" href="StockModel/charts-light.webp"><img src="StockModel/charts-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel."></a>
-          <a class="in-dark" href="StockModel/charts-dark.webp"><img src="StockModel/charts-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel."></a>
-        <figcaption>Charts page for GOOG on December 31, 2026, with the forecast range for the next close.</figcaption>
-      </figure>
+      <section class="part">
+        <h2>Range forecast</h2>
+        <div>
+          <p>Volatility tends to persist, so the size of the next move can be estimated even when its direction cannot. A linear regression predicts the next day’s trading range from the average ranges of the last 1, 5, 20 and 60 days and from scheduled earnings dates. The forecast width is calibrated on past data to contain 80% of closes.</p>
+          <p>On companies not used to design the method, 79% of closes fell inside the range.</p>
+        </div>
+        <figure class="full">
+            <a class="in-light" href="StockModel/charts-light.webp"><img src="StockModel/charts-light.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel."></a>
+            <a class="in-dark" href="StockModel/charts-dark.webp"><img src="StockModel/charts-dark.webp" width="1920" height="1147" loading="lazy" alt="StockModel chart page for GOOG: six months of daily prices, with the expected range for the next close in the right panel."></a>
+          <figcaption>Charts page for GOOG on December 31, 2026, with the forecast range for the next close.</figcaption>
+        </figure>
+      </section>
 
-      <h2>Direction tests</h2>
-      <p>I ran seventeen tests of price direction and market-relative returns over horizons of 1 to 60 trading days, using prices, interest rates, insider trades, analyst ratings and company financials. Pass criteria were set before each result was known. Sixteen tests did not meet them. The seventeenth did, but the effect did not appear in a final check on 59 reserved stocks. The tests have not been independently reviewed.</p>
+      <section class="part">
+        <h2>Direction tests</h2>
+        <div>
+          <p>I ran seventeen tests of price direction and market-relative returns over horizons of 1 to 60 trading days, using prices, interest rates, insider trades, analyst ratings and company financials. Pass criteria were set before each result was known. Sixteen tests did not meet them. The seventeenth did, but the effect did not appear in a final check on 59 reserved stocks. The tests have not been independently reviewed.</p>
+        </div>
+      </section>
 
-      <h2>Results</h2>
-      <p>All figures come from data that was not used to fit the forecast.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Forecast</th><th scope="col">Result</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Range of the next close</th><td>79% of closes inside the 80% range. Less reliable around earnings reports.</td></tr>
-          <tr><th scope="row">Morning update of the range</th><td>Interval score 14% better than the evening range, with improvement on all 20 test stocks.</td></tr>
-          <tr><th scope="row">Market-wide warning before the open</th><td>Detected 5 of the 15 worst days, with 4 false alarms.</td></tr>
-          <tr><th scope="row">Next-day direction</th><td>Close to chance.</td></tr>
-          <tr><th scope="row">Five-day return relative to the market</th><td>53.1% of calls correct, compared with 52.4% for a simple rule on the same days.</td></tr>
-        </tbody>
-      </table></div>
+      <section class="part">
+        <h2>Results</h2>
+        <div>
+          <p>All figures come from data that was not used to fit the forecast.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Forecast</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Range of the next close</th><td>79% of closes inside the 80% range. Less reliable around earnings reports.</td></tr>
+              <tr><th scope="row">Morning update of the range</th><td>Interval score 14% better than the evening range, with improvement on all 20 test stocks.</td></tr>
+              <tr><th scope="row">Market-wide warning before the open</th><td>Detected 5 of the 15 worst days, with 4 false alarms.</td></tr>
+              <tr><th scope="row">Next-day direction</th><td>Close to chance.</td></tr>
+              <tr><th scope="row">Five-day return relative to the market</th><td>53.1% of calls correct, compared with 52.4% for a simple rule on the same days.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
 
-      <h2>Status and goals</h2>
-      <p>StockModel is in development and used for research only. I am new to trading, and one goal of the project is to support my own decisions as I learn, using information such as expected price ranges, market-wide warnings and the news behind large moves.</p>
-      <p>The application logs each forecast before the outcome is known and does not modify it afterward. One predefined test of premarket movers remains and is scheduled for after March 9, 2027.</p>
-      <p class="note">StockModel does not provide investment advice.</p>
+      <section class="part">
+        <h2>Status and goals</h2>
+        <div>
+          <p>StockModel is in development and used for research only. I am new to trading, and one goal of the project is to support my own decisions as I learn, using information such as expected price ranges, market-wide warnings and the news behind large moves.</p>
+          <p>The application logs each forecast before the outcome is known and does not modify it afterward. One predefined test of premarket movers remains and is scheduled for after March 9, 2027.</p>
+          <p class="note">StockModel does not provide investment advice.</p>
+        </div>
+      </section>
+
       <p class="more"><a href="projects.html">All projects</a></p>
     </article>
   </main>
