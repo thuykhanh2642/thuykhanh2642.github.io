@@ -365,7 +365,11 @@ Team:
 - The first version was a team of 3.
 
 Status:
-- Started in September 2024 and still in active development.
+- Started in September 2024 and still in development.
+- Used for research only at this stage. Khanh does not currently trade with it.
+- One goal is to support Khanh's own trading decisions later. He is new to trading
+  and wants the tool to help him learn, for example through expected price ranges,
+  market-wide warnings and the news behind large moves.
 
 What it is now:
 - A research app that runs on Khanh's own computer and opens in the browser.
@@ -1199,8 +1203,11 @@ Never:
 - Claim the model predicts markets reliably
 - Suggest guaranteed returns
 - Treat historical experiment metrics as future performance
-- Say whether Khanh trades or uses the project for trading. The notes do not
-  cover it.
+- Say more about Khanh's own trading than this: StockModel is in development and
+  used for research only, he does not currently trade with it, he is new to
+  trading, and one goal is for it to support his own decisions later.
+- Suggest that the goal has been reached, or that the tool makes trading
+  profitable
 
 If asked whether someone should trade using the model, explain that it is an ML
 experimentation project and not an investment system.
